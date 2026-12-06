@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--data", type=Path)
     parser.add_argument("--settings", type=Path, default=ROOT / "configs/training.yaml")
     parser.add_argument("--project", type=Path, default=ROOT / "results/runs")
-    parser.add_argument("--name", default="baseline")
+    parser.add_argument("--name")
     parser.add_argument("--device", default="0")
     parser.add_argument("--seed", type=int, default=26)
     parser.add_argument("--resume", type=Path)
@@ -38,7 +38,7 @@ def main():
     config.update({key: value for key, value in vars(args).items()
                    if key in {"epochs", "imgsz", "batch", "workers"} and value is not None})
     config.update(model=str(CONFIGS / f"{args.variant}.yaml"), data=str(data),
-                  project=str(args.project.resolve()), name=args.name, device=args.device,
+                  project=str(args.project.resolve()), name=args.name or args.variant, device=args.device,
                   seed=args.seed, plots=True, mode="train", task="detect")
     trainer = RoadTrainer(overrides=config)
     audit = data.parent / "audit.json"

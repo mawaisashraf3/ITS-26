@@ -1,0 +1,21 @@
+{
+  "variant": "proposed",
+  "dataset": "rdd2022-balanced",
+  "seed": 26,
+  "inputs_sha256": {
+    "rdd2022-balanced.yaml": "c556a5befb9db666e6f1a88cb76dc638e36281ae1024962c71d33b9135b9a5e6",
+    "pilot.yaml": "e75c41ddfe6bbcbf7e0657cd0ad3ef06a35d49deb3f0086a644246f11d4caee4",
+    "proposed.yaml": "6caeb36e8d40c6827fa91806a4e54d4d9522f03de6f780116e4ab2bb7ae39ba9",
+    "audit.json": "4bb13c8add2869a569ed1e58f52efebab954803456202df948a798e307eb23b3"
+  },
+  "epochs": 3,
+  "training_imgsz": 160,
+  "training_batch": 8,
+  "optimizer": "AdamW",
+  "training_settings_sha256": "e75c41ddfe6bbcbf7e0657cd0ad3ef06a35d49deb3f0086a644246f11d4caee4",
+  "torch": "2.5.1+cpu",
+  "ultralytics": "8.3.70",
+  "cuda": null,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "split_protocol": "provisional"
+}

@@ -1,11 +1,12 @@
 """Run a controlled ablation or multi-dataset matrix in fresh directories."""
 import argparse
+import json
 from pathlib import Path
 import subprocess
 import sys
 
 from data.schema import MAPPINGS
-from evaluation.evaluate import evaluate
+from evaluation.evaluate import NoIndependentSamples, evaluate
 from models.network import VARIANTS
 
 
@@ -52,10 +53,16 @@ def main():
                     target_name = target.removesuffix("-balanced")
                     transfer = (source_name if source_name in MAPPINGS and target_name in MAPPINGS
                                 and source_name != target_name else None)
-                    evaluate(base / "weights/best.pt", args.prepared / f"{target}.yaml",
-                             args.output / "reports" / f"{name}-to-{target}",
-                             device=args.device, batch=args.batch, imgsz=args.imgsz,
-                             benchmark_frames=args.benchmark_frames, exclude_source=transfer)
+                    report = args.output / "reports" / f"{name}-to-{target}"
+                    try:
+                        evaluate(base / "weights/best.pt", args.prepared / f"{target}.yaml", report,
+                                 device=args.device, batch=args.batch, imgsz=args.imgsz,
+                                 benchmark_frames=args.benchmark_frames, exclude_source=transfer)
+                    except NoIndependentSamples as exc:
+                        report.mkdir(parents=True, exist_ok=False)
+                        details = {"training": source, "evaluation": target, "reason": str(exc)}
+                        (report / "skipped.json").write_text(json.dumps(details, indent=2), encoding="utf-8")
+                        print(f"Skipped {name} to {target}. {exc}")
 
 
 if __name__ == "__main__":

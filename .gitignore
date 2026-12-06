@@ -12,3 +12,7 @@ __pycache__/
 .pytest_cache/
 .streamlit/secrets.toml
 /.test-tmp/
+/results/benchmark/
+/results/balance-ablation/
+/results/dataset-inventory/
+/results/reproduced*/

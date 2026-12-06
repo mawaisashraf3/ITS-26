@@ -1,0 +1,7 @@
+dataset,split,images,longitudinal_crack,transverse_crack,alligator_crack,pothole
+rdd2022,train,74,17,10,4,6
+rdd2022,val,11,1,3,1,2
+rdd2022,test,11,4,0,3,0
+uav-pdd2023,train,57,160,142,43,2
+uav-pdd2023,val,24,74,57,14,0
+uav-pdd2023,test,15,74,53,7,0

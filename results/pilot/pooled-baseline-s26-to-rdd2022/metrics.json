@@ -1,0 +1,57 @@
+{
+  "variant": "baseline",
+  "training_dataset": "pooled",
+  "evaluation_dataset": "rdd2022",
+  "split": "test",
+  "images": 11,
+  "transfer_excluded_source": null,
+  "transfer_removed_images": 0,
+  "shared_train_eval_audit": true,
+  "split_protocol": "provisional",
+  "audit_sha256": "4bb13c8add2869a569ed1e58f52efebab954803456202df948a798e307eb23b3",
+  "weights_sha256": "304d2130f4ab5b75559cf1e70ce7bc333400959c958311e3be2056a6fc6a3f13",
+  "seed": 26,
+  "epochs": 3,
+  "training_settings_sha256": "e75c41ddfe6bbcbf7e0657cd0ad3ef06a35d49deb3f0086a644246f11d4caee4",
+  "training_imgsz": 160,
+  "training_batch": 8,
+  "torch": "2.5.1+cpu",
+  "device": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+  "device_arg": "cpu",
+  "batch": 8,
+  "imgsz": 160,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_macro": 0.0,
+  "map50": 0.0,
+  "map50_95": 0.0,
+  "per_class": {
+    "longitudinal_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "transverse_crack": null,
+    "alligator_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "pothole": null
+  },
+  "class_support": {
+    "longitudinal_crack": 4,
+    "transverse_crack": 0,
+    "alligator_crack": 3,
+    "pothole": 0
+  },
+  "parameters": 3006428,
+  "checkpoint_bytes": 6192803,
+  "validation_ms_per_image": {
+    "preprocess": 0.0,
+    "inference": 34.35063362121582,
+    "loss": 0.0,
+    "postprocess": 0.3083835948597301
+  },
+  "end_to_end_mean_ms": 37.502337500200156,
+  "end_to_end_fps": 26.66500454790752,
+  "benchmark_frames": 8
+}

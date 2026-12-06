@@ -22,6 +22,10 @@ from data.schema import CLASSES
 from models.network import RoadModel  # Checkpoints refer to this importable class.
 
 
+class NoIndependentSamples(ValueError):
+    """All target samples were present in source capture or overlap groups."""
+
+
 def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="test",
              benchmark_frames=30, exclude_source=None):
     weights, data, output = (Path(path).resolve() for path in (weights, data, output))
@@ -54,6 +58,8 @@ def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="
             raise ValueError("Transfer filter must identify the checkpoint training source")
         samples = [sample for sample in samples if rows[int(sample.stem)]["group"] not in source_groups]
     if not samples:
+        if exclude_source and initial_samples:
+            raise NoIndependentSamples(f"Every {data.stem} {split} group is present in {exclude_source}")
         raise ValueError(f"No images in {listing}")
     device_label = platform.processor() or platform.machine()
     if device != "cpu" and torch.cuda.is_available():

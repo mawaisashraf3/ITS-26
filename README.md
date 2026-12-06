@@ -4,6 +4,10 @@ A YOLOv8n research implementation for four road damage classes. The experiment m
 
 [Results and experiment status](results/README.md) · [Literature comparison](references/LITERATURE.md) · [Dataset sources and taxonomy](datasets/README.md) · [Implementation plan](docs/IMPLEMENTATION.md)
 
+The repository includes measured CPU pilot reports for RDD2022 Czech and UAV-PDD2023 v4. The split inventory documents how many labels support each result.
+
+![Box counts by dataset, class and split](results/pilot/inventory/split_inventory.png)
+
 ## 1. Architecture
 
 | Variant | Detect strides (pixels) | After SPPF | Neck merges |
@@ -26,7 +30,7 @@ flowchart LR
     P -. P2 variants .-> D
 ```
 
-**P2.** An extra branch upsamples the stride-8 neck feature and combines it with the stride-4 backbone output. It supplies four times as many spatial cells as P3 for the same image dimensions and increases detection-head compute. Thin structures and small boxes motivate this branch.
+**P2.** An extra branch upsamples the stride-8 neck feature and combines it with the stride-4 backbone output. It supplies four times as many spatial cells as P3 for the same image dimensions. The stock Detect implementation sizes its classification towers from its first input. Adding a 32-channel P2 input first also reduces the shared tower width from 64 to 32 channels. The P2 ablation measures that complete head configuration.
 
 **SimAM.** The spatial gate computes each activation's squared deviation relative to its channel's variance. It reweights the SPPF output with a sigmoid and has zero learned parameters.
 
@@ -85,13 +89,13 @@ To audit multiple complete sources, gather capture metadata first. This example 
 python -m data.prepare --source rdd2022=datasets/raw/RDD2022 --source rdd2020=datasets/raw/RDD2020 --source uav-pdd2023=datasets/raw/UAV-PDD2023 --output datasets/prepared/road --capture-csv datasets/raw/capture-groups.csv --balance 4
 ```
 
-The generated `audit.json` contains source paths, matched and skipped labels, per-image hashes, candidate duplicate edges, capture groups, and split decisions. Review the report and class support before running a benchmark. Prepared directories are write-once. Use a fresh output directory for another split or annotation policy.
+Run `python -m scripts.summarize_dataset --audit datasets/prepared/road/audit.json --output results/dataset-inventory` for per-source image and class counts. The generated `audit.json` contains source paths, matched and skipped labels, per-image hashes, candidate duplicate edges, capture groups, and split decisions. Review the report and class support before running a benchmark. Prepared directories are write-once. Use a fresh output directory for another split or annotation policy.
 
 ## 4. Train and resume
 
 ```sh
-python -m training.train --variant baseline --data datasets/prepared/road/rdd2022.yaml --name rdd2022-baseline-s26 --device 0 --epochs 100 --imgsz 640 --batch 16 --seed 26
-python -m training.train --resume results/runs/rdd2022-baseline-s26/weights/last.pt --device 0
+python -m training.train --variant baseline --data datasets/prepared/road/rdd2022.yaml --name rdd2022-baseline-example-s26 --device 0 --epochs 100 --imgsz 640 --batch 16 --seed 26
+python -m training.train --resume results/runs/rdd2022-baseline-example-s26/weights/last.pt --device 0
 ```
 
 `configs/training.yaml` controls augmentation, optimizer, loss defaults inherited from Ultralytics, and mixed precision. Pass `--settings` for another training configuration. Checkpoint resume applies to an interrupted run with saved optimizer state. Ultralytics strips optimizer state when finalizing a run. Each run stores resolved arguments, input hashes, environment and seed, training/validation curves, `results.csv` and weights in its run directory.
@@ -99,13 +103,13 @@ python -m training.train --resume results/runs/rdd2022-baseline-s26/weights/last
 ## 5. Evaluate, ablate and compare
 
 ```sh
-python -m evaluation.evaluate --weights results/runs/rdd2022-baseline-s26/weights/best.pt --data datasets/prepared/road/rdd2022.yaml --output results/reports/rdd2022-baseline-s26 --device 0 --imgsz 640 --batch 16
-python -m experiments.matrix --prepared datasets/prepared/road --output results --train-views rdd2022 rdd2020 uav-pdd2023 pooled --test-views rdd2022 rdd2020 uav-pdd2023 --device 0
+python -m evaluation.evaluate --weights results/runs/rdd2022-baseline-example-s26/weights/best.pt --data datasets/prepared/road/rdd2022.yaml --output results/reports/rdd2022-baseline-example-s26 --device 0 --imgsz 640 --batch 16
+python -m experiments.matrix --prepared datasets/prepared/road --output results/benchmark --train-views rdd2022 rdd2020 uav-pdd2023 pooled --test-views rdd2022 rdd2020 uav-pdd2023 --device 0
 python -m experiments.matrix --prepared datasets/prepared/road --output results/balance-ablation --train-views rdd2022 rdd2022-balanced --test-views rdd2022 --variants proposed --device 0
-python -m evaluation.compare --reports results/reports --output results/reports/summary
+python -m evaluation.compare --reports results/benchmark/reports --output results/benchmark/summary
 ```
 
-For the matrix, start with a fresh output or choose distinct run names. The default seed set is 26, 42, 97 and is held constant across variants. Each report records precision, recall and macro F1 at Ultralytics' F1-selected operating point, mAP50, mAP50–95, AP per observed class, parameter count and checkpoint bytes. Ultralytics exports precision-recall curves and confusion matrices. Classes absent from the ground truth receive a null per-class AP when appropriate.
+For the matrix, start with a fresh output or choose distinct run names. The default seed set is 26, 42, 97 and is held constant across variants. Each report records precision, recall and macro F1 at Ultralytics' F1-selected operating point, mAP50, mAP50–95, AP per observed class, inference-graph parameter count after Conv–BatchNorm fusion and checkpoint bytes. Ultralytics exports precision-recall curves and confusion matrices. Classes absent from the ground truth receive a null per-class AP when appropriate.
 
 Forward-pass timing uses Ultralytics' validation profiling. The separate end-to-end benchmark uses batch-one file decoding, preprocessing, inference and postprocessing after warmup. Compare throughput only with matching hardware, resolution, device mode and timing method. Cross-dataset comparisons use the same positive class meanings and the same original split audit. For a direct cross-source command, add `--exclude-source` with the checkpoint's training release to filter overlapping target groups.
 
@@ -115,9 +119,13 @@ Forward-pass timing uses Ultralytics' validation profiling. The separate end-to-
 python -m streamlit run application/app.py
 ```
 
-The dashboard reads `results/runs/*/weights/best.pt`, local `results/weights/*.pt` and `results/reports/**/metrics.json`. Set `ITS26_RESULTS` to point to a different results directory. Load checkpoints produced by this project or from a trusted source, since PyTorch checkpoints can contain executable pickle objects. The app uses locally available trained checkpoints, compares up to two models on a still image, and exports annotated PNGs and H.264 MP4s. Video export processes each frame and produces a silent video. Confidence sets the minimum score and NMS IoU sets the box-suppression overlap threshold.
+The dashboard reads `results/runs/*/weights/best.pt`, local `results/weights/*.pt` and `results/reports/**/metrics.json`. Set `ITS26_RESULTS` to point to a different results directory. To review the benchmark folder, use `$env:ITS26_RESULTS = "results/benchmark"` in PowerShell or `export ITS26_RESULTS=results/benchmark` in Bash before starting Streamlit. Load checkpoints produced by this project or from a trusted source, since PyTorch checkpoints can contain executable pickle objects. The app uses locally available trained checkpoints, compares up to two models on a still image, and exports annotated PNGs and H.264 MP4s. Video export processes each frame and produces a silent video. Confidence sets the minimum score and NMS IoU sets the box-suppression overlap threshold.
 
-## 7. Repository layout
+## 7. Verification
+
+The Windows CPU run passed all 15 automated tests. The Streamlit dashboard rendered the measured reports, and a locally trained checkpoint was used to verify PNG export and a three-frame H.264 MP4 export. CUDA execution and Linux runtime tests remain pending.
+
+## 8. Repository layout
 
 | Directory | Contents |
 | --- | --- |

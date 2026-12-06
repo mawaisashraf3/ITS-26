@@ -6,7 +6,7 @@ import pytest
 
 from data.audit import Groups, find_overlaps
 from data.prepare import prepare, voc_labels
-from data.schema import RDD
+from data.schema import MAPPINGS, RDD
 
 
 def make_source(raw, count=36):
@@ -28,6 +28,9 @@ def test_voc(tmp_path):
     rows, ignored = voc_labels(source / "0000.xml", (64, 64), RDD)
     assert rows == [(0, .3125, .25, .5, .25)]
     assert ignored == {}
+    xml = source / "0000.xml"
+    xml.write_text(xml.read_text().replace("D00", "Longitudinal crack"))
+    assert voc_labels(xml, (64, 64), MAPPINGS["uav-pdd2023"]) == (rows, {})
     with pytest.raises(ValueError, match="disagrees"):
         voc_labels(source / "0000.xml", (63, 64), RDD)
 

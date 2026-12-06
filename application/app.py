@@ -1,5 +1,6 @@
 """Streamlit dashboard for road-damage inference and measured research results."""
 import hashlib
+import json
 from io import BytesIO
 import os
 from pathlib import Path
@@ -68,10 +69,19 @@ with dashboard:
     left.metric("Damage classes", len(CLASSES))
     middle.metric("Available checkpoints", len(checkpoints))
     right.metric("Completed reports", len(reports))
+    if not reports.empty and reports["split_protocol"].eq("provisional").all():
+        st.caption("Available evaluations are provisional pilot runs.")
     st.subheader("Model status")
+    checkpoint_variants = set()
+    for path in checkpoints.values():
+        manifest = path.parent.parent / "provenance.json"
+        if path.name == "best.pt" and manifest.is_file():
+            checkpoint_variants.add(json.loads(manifest.read_text(encoding="utf-8")).get("variant"))
+        elif path.stem in VARIANTS:
+            checkpoint_variants.add(path.stem)
     for variant in VARIANTS:
         registered = bool(len(reports) and variant in reports["variant"].values)
-        available = any(variant in Path(name).parts[1] for name in checkpoints)
+        available = variant in checkpoint_variants
         st.write(f"**{variant.title()}** · {'Checkpoint available' if available else 'No local checkpoint'}"
                  f" · {'Evaluation report available' if registered else 'No evaluation report'}")
     st.subheader("Damage categories")
@@ -85,10 +95,10 @@ with detection:
                                  max_selections=2) if mode == "Image" else [
                                      st.selectbox("Checkpoint", checkpoints)]
         confidence, iou = st.columns(2)
-        conf = confidence.slider("Minimum confidence", .01, 1.0, .25, .01)
+        conf = confidence.slider("Minimum confidence", .001, 1.0, .25, .001)
         overlap = iou.slider("NMS IoU", .05, 1.0, .7, .05)
         device = st.selectbox("Inference device", ["0", "cpu"] if torch.cuda.is_available() else ["cpu"])
-        size = st.selectbox("Inference resolution", [640, 320, 960])
+        size = st.selectbox("Inference resolution", [160, 320, 640, 960], index=2)
         suffixes = ["jpg", "jpeg", "png", "webp"] if mode == "Image" else ["mp4", "mov", "avi", "mkv"]
         upload = st.file_uploader(f"Upload {mode.lower()}", type=suffixes)
         if upload and choices:
@@ -134,6 +144,8 @@ with comparisons:
         st.info("No evaluation reports are available. Completed evaluations appear here.")
     else:
         protocol_fields = ["split_protocol", "split", "audit_sha256", "imgsz", "batch", "device"]
+        protocol_fields += [key for key in ("epochs", "training_imgsz", "training_batch",
+                                             "training_settings_sha256") if key in reports.columns]
         protocols = {index: (key, subset) for index, (key, subset) in
                      enumerate(reports.groupby(protocol_fields, dropna=False))}
         protocol = st.selectbox("Evaluation protocol", protocols,
@@ -158,7 +170,10 @@ with comparisons:
         report_name = st.selectbox("Run report", table["report"])
         report_path = report_root / report_name
         st.download_button("Download run JSON", report_path.read_bytes(), "metrics.json", "application/json")
-        for filename in ("per_class.png", "PR_curve.png", "BoxPR_curve.png", "confusion_matrix.png"):
+        matrix = "confusion_matrix_normalized.png"
+        if not (report_path.parent / matrix).is_file():
+            matrix = "confusion_matrix.png"
+        for filename in ("per_class.png", "PR_curve.png", "BoxPR_curve.png", matrix):
             figure = report_path.parent / filename
             if figure.is_file():
                 st.image(str(figure), caption=figure.stem.replace("_", " "))
