@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "total": 57,
+  "model_results": 43,
+  "groups": {
+    "Architecture": 7,
+    "Training and validation": 16,
+    "Ablations and comparisons": 9,
+    "Dataset and split audit": 6,
+    "Confidence and localization diagnostics": 10,
+    "Held-out images and activations": 9
+  },
+  "figures": [
+    {
+      "file": "01-baseline-layer-graph.png",
+      "group": "Architecture",
+      "title": "Baseline architecture",
+      "caption": "Layer indices, skip connections and the Detect inputs come from the actual model configuration.",
+      "evidence": [
+        "configs/models/baseline.yaml"
+      ],
+      "sha256": "7f9b77e8460945f90533f2e93c52322a35efa4abdae73d07b5e9841a05f0cc82",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "02-proposed-layer-graph.png",
+      "group": "Architecture",
+      "title": "Proposed architecture",
+      "caption": "Layer indices, skip connections and the Detect inputs come from the actual model configuration.",
+      "evidence": [
+        "configs/models/proposed.yaml"
+      ],
+      "sha256": "ef2975c4fc9bc7e16d59e06deb9c130c076955d303c9ef9c6e63f063b7220545",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "03-proposed-matched-layer-graph.png",
+      "group": "Architecture",
+      "title": "Proposed-Matched architecture",
+      "caption": "Layer indices, skip connections and the Detect inputs come from the actual model configuration.",
+      "evidence": [
+        "configs/models/proposed-matched.yaml"
+      ],
+      "sha256": "511871a84a219c1a80ab63249990341535816797c6ed6b6bcd70d2393c495216",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "04-simam-flow.png",
+      "group": "Architecture",
+      "title": "SimAM feature reweighting",
+      "caption": "The diagram follows the post-SPPF SimAM computation. The operation adds no trainable parameters.",
+      "evidence": [
+        "models/network.py"
+      ],
+      "sha256": "d7cb877c7b66b3c2b17f22939def45c62b96c028bbedc8105c6e276cbd9a433a",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "05-fusion-flow.png",
+      "group": "Architecture",
+      "title": "Weighted feature concatenation",
+      "caption": "The initial weights preserve ordinary concatenation. The scalar weights are shared across spatial locations.",
+      "evidence": [
+        "models/network.py"
+      ],
+      "sha256": "aafa4a4a8e9dc8e3b4784e99332bf10ce3d20af285dc8a8e6de5aee1d0a5315c",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "06-head-width-and-cells.png",
+      "group": "Architecture",
+      "title": "Detection tower width and grid cells",
+      "caption": "Width-matched configurations retain the baseline classification-tower width while adding the stride-4 grid.",
+      "evidence": [
+        "configs/models",
+        "models/network.py"
+      ],
+      "sha256": "1e46083f3248da9e7aa718b39cff57b6e8c39e3c48ddbd6eb50c87558db286cd",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "07-trained-fusion-weights.png",
+      "group": "Architecture",
+      "title": "Learned fusion contributions",
+      "caption": "Normalized scalar shares recovered from the trained Czech proposed weights. These weights do not measure feature importance.",
+      "evidence": [
+        "checkpoint: rdd2022-proposed-s26 · SHA-256 610aceb99da1d3387688e52fc7772d87a6273075e0210aea5985cf9b3cc6b392"
+      ],
+      "sha256": "b1682e612536372057cf7ba87def8ef34d91cfbe22392021f6cc1273647f3757",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "08-pooled-baseline-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · pooled-baseline-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on pooled. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/pooled-baseline-s26/results.csv"
+      ],
+      "sha256": "f311be07f550681e25d0e31d41744f0ad0e32bdeae7e8a46b9b8dcab28f1b8c8",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "09-pooled-proposed-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · pooled-proposed-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on pooled. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/pooled-proposed-s26/results.csv"
+      ],
+      "sha256": "d66bac15ecd90bbb1154b91183e01235c0d952335b97a190287d7ecd779cb4b0",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "10-rdd2022-attention-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · rdd2022-attention-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the attention run on rdd2022. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/rdd2022-attention-s26/results.csv"
+      ],
+      "sha256": "d89116c2339d219f8291fcd3b98c8aa5b8a7546ca2379a568141d27496ab1a83",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "11-rdd2022-balanced-proposed-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · rdd2022-balanced-proposed-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on rdd2022-balanced. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/rdd2022-balanced-proposed-s26/results.csv"
+      ],
+      "sha256": "7ade3ffc96aac847bba27b3226549d56ca2c5cfab24c6ebfa5138362b17d4a2c",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "12-rdd2022-baseline-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · rdd2022-baseline-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on rdd2022. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/rdd2022-baseline-s26/results.csv"
+      ],
+      "sha256": "ad8e26ef98abae889b5e03e6633de5a39ae8697b941ec65f57ec87ec5c6ca485",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "13-rdd2022-fusion-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · rdd2022-fusion-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the fusion run on rdd2022. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/rdd2022-fusion-s26/results.csv"
+      ],
+      "sha256": "e5a7b82ae58cb3afe0c3c67807a288db0608518bcb726ae260a20cdc436110c0",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "14-rdd2022-p2-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · rdd2022-p2-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the p2 run on rdd2022. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/rdd2022-p2-s26/results.csv"
+      ],
+      "sha256": "3b30ecfca00d8d342626308c3acd5f009c8d81a13d815ddc4684bd90a82c475b",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "15-rdd2022-proposed-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · rdd2022-proposed-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on rdd2022. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/rdd2022-proposed-s26/results.csv"
+      ],
+      "sha256": "d9e4b2acc907c61dc7b29de75ab1645745df38734368e4d05bfac8829e5b4cfa",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "16-uav-pdd2023-baseline-extended-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · uav-pdd2023-baseline-extended-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/uav-pdd2023-baseline-extended-s26/results.csv"
+      ],
+      "sha256": "a5cea914598c6a42d1d746b79f9272f22810a91c7b39262f08a54e2cf32d638a",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "17-uav-pdd2023-baseline-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · uav-pdd2023-baseline-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/uav-pdd2023-baseline-s26/results.csv"
+      ],
+      "sha256": "7976a36c6d49ba697e8df417c9aabbc23b948bd20f0a39242e3503bba8a93d98",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "18-uav-pdd2023-proposed-dense-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · uav-pdd2023-proposed-dense-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/uav-pdd2023-proposed-dense-s26/results.csv"
+      ],
+      "sha256": "db3ccff59feb5c7a0ad52384e05d9591a502af12887cd1f204241076b2e9a0f1",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "19-uav-pdd2023-proposed-extended-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · uav-pdd2023-proposed-extended-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/uav-pdd2023-proposed-extended-s26/results.csv"
+      ],
+      "sha256": "13da71c516a867df958acadef3c5e34487b681db8c40f653255a6d916ca3509d",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "20-uav-pdd2023-proposed-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · uav-pdd2023-proposed-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/pilot/training/uav-pdd2023-proposed-s26/results.csv"
+      ],
+      "sha256": "4c16b95da950763e913ff697764e23ae049acc7f7c57bb2522580f18f054e2cc",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "21-320-uav-pdd2023-baseline-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · 320 px · uav-pdd2023-baseline-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/gallery-320/training/uav-pdd2023-baseline-s26/results.csv"
+      ],
+      "sha256": "1139cadaf8b70fa5beb1dd29c588654d487c34b38510701840c093f03720492f",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "22-320-uav-pdd2023-p2-matched-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · 320 px · uav-pdd2023-p2-matched-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the p2-matched run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/gallery-320/training/uav-pdd2023-p2-matched-s26/results.csv"
+      ],
+      "sha256": "7615c0297c8d5dd49357d2a0d35afc956fd838f34d61c78bd9513539957b1929",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "23-320-uav-pdd2023-proposed-matched-s26.png",
+      "group": "Training and validation",
+      "title": "Training history · 320 px · uav-pdd2023-proposed-matched-s26",
+      "caption": "Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed-matched run on uav-pdd2023. Peak validation mAP@50 was 0.0000.",
+      "evidence": [
+        "results/gallery-320/training/uav-pdd2023-proposed-matched-s26/results.csv"
+      ],
+      "sha256": "74b35bd1f8fc462129c553ff2e97db652a9f1c186b7e69e163f30bac2ea474ca",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "24-czech-ablation-metrics.png",
+      "group": "Ablations and comparisons",
+      "title": "Five-way Czech architecture ablation",
+      "caption": "All five measured accuracy rows were zero on this provisional test set.",
+      "evidence": [
+        "results/pilot/rdd2022-baseline-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-p2-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-attention-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-fusion-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-proposed-s26-to-rdd2022/metrics.json"
+      ],
+      "sha256": "ae632f817f5fd1b4553e4b4514f10990056ef6a57142ee3ab5a876d6a6f6b3cc",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "25-ablation-model-footprint.png",
+      "group": "Ablations and comparisons",
+      "title": "Measured model and checkpoint footprint",
+      "caption": "Parameter counts come from the fused inference graphs. The checkpoint bytes come from the actual local weight files.",
+      "evidence": [
+        "results/pilot/rdd2022-baseline-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-p2-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-attention-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-fusion-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-proposed-s26-to-rdd2022/metrics.json"
+      ],
+      "sha256": "eb873c4d08f3d85ca4b9cfca3dba732c63fe7e895937e2a113269e477f04c403",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "26-czech-runtime-breakdown.png",
+      "group": "Ablations and comparisons",
+      "title": "Czech pilot CPU timing breakdown",
+      "caption": "Validation timings are stage measurements. Batch-one timing additionally includes file decoding and is based on eight timed images.",
+      "evidence": [
+        "results/pilot/rdd2022-baseline-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-p2-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-attention-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-fusion-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-proposed-s26-to-rdd2022/metrics.json"
+      ],
+      "sha256": "0049e627a919fe2f1388c60f4023cb6ba0fe060474f304f4236d37d0e284cf90",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "27-source-target-matrix.png",
+      "group": "Ablations and comparisons",
+      "title": "Individual and pooled source-to-target matrix",
+      "caption": "Cells show measured mAP@50:95. Source-to-source transfer uses the shared audit, while pooled rows evaluate held-out source views.",
+      "evidence": [
+        "results/pilot/rdd2022-baseline-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-baseline-s26-to-uav-pdd2023/metrics.json",
+        "results/pilot/uav-pdd2023-baseline-s26-to-rdd2022/metrics.json",
+        "results/pilot/uav-pdd2023-baseline-s26-to-uav-pdd2023/metrics.json",
+        "results/pilot/pooled-baseline-s26-to-rdd2022/metrics.json",
+        "results/pilot/pooled-baseline-s26-to-uav-pdd2023/metrics.json",
+        "results/pilot/rdd2022-proposed-s26-to-rdd2022/metrics.json",
+        "results/pilot/rdd2022-proposed-s26-to-uav-pdd2023/metrics.json",
+        "results/pilot/uav-pdd2023-proposed-s26-to-rdd2022/metrics.json",
+        "results/pilot/uav-pdd2023-proposed-s26-to-uav-pdd2023/metrics.json",
+        "results/pilot/pooled-proposed-s26-to-rdd2022/metrics.json",
+        "results/pilot/pooled-proposed-s26-to-uav-pdd2023/metrics.json"
+      ],
+      "sha256": "880928e6819e952b0c4441313b364788057f9468d4aebcdc902ddf8ee8569105",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "28-extended-uav-validation.png",
+      "group": "Ablations and comparisons",
+      "title": "Matched baseline and proposed validation losses",
+      "caption": "The curves are compared under the same pilot schedule. A loss decrease alone does not establish an AP gain.",
+      "evidence": [
+        "results/pilot/training/uav-pdd2023-baseline-extended-s26/results.csv",
+        "results/pilot/training/uav-pdd2023-proposed-extended-s26/results.csv"
+      ],
+      "sha256": "5da24ac068cabc490c32eab26ca39e163034573e33a2259a6405c8a50c1a1678",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "29-balanced-ablation-loss.png",
+      "group": "Ablations and comparisons",
+      "title": "Balancing ablation validation losses",
+      "caption": "Both runs share the same held-out data. The oversampling intervention changes training exposures, and both models measured zero test AP.",
+      "evidence": [
+        "results/pilot/training/rdd2022-proposed-s26/results.csv",
+        "results/pilot/training/rdd2022-balanced-proposed-s26/results.csv"
+      ],
+      "sha256": "18843bf1c69099fee3466bb8ac867dda7733fdca5adbc25fb68bb0adb8b1aeaa",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "30-width-controlled-uav-ablation.png",
+      "group": "Ablations and comparisons",
+      "title": "320 px width-controlled UAV ablation",
+      "caption": "Baseline, width-matched P2, and width-matched proposed trained on the same UAV data and schedule. Scores are held-out smoke measurements.",
+      "evidence": [
+        "results/gallery-320/reports/uav-pdd2023-baseline-s26-to-uav-pdd2023/metrics.json",
+        "results/gallery-320/reports/uav-pdd2023-p2-matched-s26-to-uav-pdd2023/metrics.json",
+        "results/gallery-320/reports/uav-pdd2023-proposed-matched-s26-to-uav-pdd2023/metrics.json"
+      ],
+      "sha256": "83e2d15ad14cdaf1ba5c8acd7d1e039725f10fd797ed048ea9c0000ccc558917",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "31-czech-loss-gaps.png",
+      "group": "Ablations and comparisons",
+      "title": "Final train-to-validation loss gaps",
+      "caption": "Three measured objective gaps by architecture. The pilot sample is too small to interpret these gaps as generalization performance.",
+      "evidence": [
+        "results/pilot/training/rdd2022-baseline-s26/results.csv",
+        "results/pilot/training/rdd2022-p2-s26/results.csv",
+        "results/pilot/training/rdd2022-attention-s26/results.csv",
+        "results/pilot/training/rdd2022-fusion-s26/results.csv",
+        "results/pilot/training/rdd2022-proposed-s26/results.csv"
+      ],
+      "sha256": "f67650beed8671b2847ea1ebba96bfd61333261ffaf22ea93cc14efa6473fc56",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "32-width-controlled-optimization.png",
+      "group": "Ablations and comparisons",
+      "title": "320 px width-controlled training trajectories",
+      "caption": "The three variants share image size, dataset, seed and training schedule. Each marker is a logged epoch.",
+      "evidence": [
+        "results/gallery-320/training/uav-pdd2023-baseline-s26/results.csv",
+        "results/gallery-320/training/uav-pdd2023-p2-matched-s26/results.csv",
+        "results/gallery-320/training/uav-pdd2023-proposed-matched-s26/results.csv"
+      ],
+      "sha256": "eaf1ec940b2c44c925a6fcead9eafa9787362e7f011300a339d8899420d5b79f",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "33-split-image-counts.png",
+      "group": "Dataset and split audit",
+      "title": "Images by split and dataset",
+      "caption": "Counts of included records in each provisional split. The two test subsets contain 11 Czech and 15 UAV images.",
+      "evidence": [
+        "results/pilot/inventory/split_inventory.csv",
+        "prepared audit.json"
+      ],
+      "sha256": "f29bf7de45d7008b4048bcd0e3b3e2dbdd4633541812a6b4174280654e2dd6f3",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "34-test-class-support.png",
+      "group": "Dataset and split audit",
+      "title": "Held-out class support",
+      "caption": "Class support is counted from the ground truth. No pothole labels occur in either pilot test set.",
+      "evidence": [
+        "results/pilot/inventory/split_inventory.csv",
+        "prepared audit.json"
+      ],
+      "sha256": "3544a8fdc1162c4dec913c84f9bdfcf35fc52e481e94330cd23c9c6bd5746a54",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "35-projected-box-scale.png",
+      "group": "Dataset and split audit",
+      "title": "Projected box size by input resolution",
+      "caption": "The same held-out annotations are projected at 160, 320 and 640 pixels. Size bins use area cutoffs of 32² and 96² pixels².",
+      "evidence": [
+        "results/scale-audit"
+      ],
+      "sha256": "2d212ddc057c70b0ba49cbfbc88a9424ebb80b00239350d65829a9736b7cd2f2",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "36-box-width-height.png",
+      "group": "Dataset and split audit",
+      "title": "Projected box width and height",
+      "caption": "Each point is one measured ground-truth box. The log axes show very thin boxes that an area bin alone can hide.",
+      "evidence": [
+        "results/pilot/inventory/split_inventory.csv",
+        "prepared audit.json"
+      ],
+      "sha256": "1c9e075fd85a92af1f0e55c3354e4560ebc23b168ac873347e0060ae44dc8dcf",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "37-label-density.png",
+      "group": "Dataset and split audit",
+      "title": "Ground-truth density per test image",
+      "caption": "Empirical distributions of annotated boxes per image, including backgrounds. Image-level samples should not be treated as independent boxes.",
+      "evidence": [
+        "results/pilot/inventory/split_inventory.csv",
+        "prepared audit.json"
+      ],
+      "sha256": "a3d95c327c8b98a0a233e1c0842222490830d76c8d4e07e83a14ebd0fafc80ea",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "38-oversampling-exposures.png",
+      "group": "Dataset and split audit",
+      "title": "Training-list class exposures",
+      "caption": "Repeated training images increase exposure for minority classes. These counts represent list entries, with original images retained.",
+      "evidence": [
+        "prepared balanced and ordinary training lists",
+        "docs/CRITICAL_ANALYSIS.md"
+      ],
+      "sha256": "929e05446773e17f80f71019bcca75a0dbb97a4ff82118de350724c48df3ed56",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "39-dense-precision.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Precision versus confidence",
+      "caption": "Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels"
+      ],
+      "sha256": "8558faf475cd85932e87241e9ab1d883cb4fafe42548270dc942a0260cc3e432",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "40-dense-recall.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Recall versus confidence",
+      "caption": "Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels"
+      ],
+      "sha256": "1918c26a7354bb4a080d8e0aa6ebad43d59cabf293d0235a7965f0401fe5b3da",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "41-dense-f1.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "F1 versus confidence",
+      "caption": "Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels"
+      ],
+      "sha256": "2bf86c5d0c2ee5453c3f182ae849665b611515ef77f3fba45d72d47d95682091",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "42-dense-pr.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Precision–recall by observed class",
+      "caption": "Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels"
+      ],
+      "sha256": "6744dea5a3aeba0b0a19efd87178b51952eb883cf1915f0af09b25f6fd621bd5",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "43-best-localization-overlap.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Best geometric overlap per target",
+      "caption": "Each target is paired with its highest-IoU available candidate for this diagnostic. Candidate reuse is allowed here.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels",
+        "checkpoint: uav-pdd2023-baseline-extended-s26 · SHA-256 cc21725c9f5b309b0a4e71bdc9c539a99c2e67b73f69ba5cd6e10d87836ae261"
+      ],
+      "sha256": "9feecafc5dacd2ae2d91c476b29a5b3d46487e22c46f0e354208ebaa62743218",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "44-background-confusion.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Class and background confusion matrix",
+      "caption": "Unmatched predictions enter the background row and unmatched labels enter the missed column. Cell text shows raw counts.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels"
+      ],
+      "sha256": "32dee4a44b07c8a24b297f6ad1969e158dcb1406a38771490c256f89e0b67921",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "45-score-class-iou-constraints.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Confidence, class and IoU constraints",
+      "caption": "The replay changes one matching constraint at a time. Relaxed localization and class-agnostic checks are exploratory diagnostics.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca",
+        "results/diagnostics/uav-pdd2023-proposed-dense-s26.json",
+        "UAV held-out labels"
+      ],
+      "sha256": "f769b018b113fbde439ca5888c8c593c63bac1cfcc3fea644ea2c57d35f9f28b",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "46-uav-score-distributions.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Aerial post-NMS confidence distributions",
+      "caption": "The ECDFs include actual candidates above the 0.0001 replay floor. They summarize scores independently of matching.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-baseline-extended-s26 · SHA-256 cc21725c9f5b309b0a4e71bdc9c539a99c2e67b73f69ba5cd6e10d87836ae261",
+        "checkpoint: uav-pdd2023-proposed-extended-s26 · SHA-256 f9d0246fb307766f0bdd6e43ded3f51e2fae81a997e74dc639fcea5c9bf490ac",
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca"
+      ],
+      "sha256": "bdd1b7dd2defe893ad4dff45cabb03770eaf2acda6deab5f5b5937b8f8a09464",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "47-background-max-confidence.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Confidence on Czech background images",
+      "caption": "A zero means the replay emitted no candidate above the floor for that image. Backgrounds are defined by the mapped annotations.",
+      "evidence": [
+        "checkpoint: rdd2022-baseline-s26 · SHA-256 4137014c8fde54f76e4973472b78f1d11db5da7f8c0735fcc942b3ce3664384b",
+        "checkpoint: rdd2022-proposed-s26 · SHA-256 610aceb99da1d3387688e52fc7772d87a6273075e0210aea5985cf9b3cc6b392",
+        "Czech held-out labels"
+      ],
+      "sha256": "b7d8beb4ebe03224b71a6ca630c37e7d37e25ef290e241d2334812ce3c9e695a",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "48-iou-sensitivity.png",
+      "group": "Confidence and localization diagnostics",
+      "title": "Sensitivity to the IoU match threshold",
+      "caption": "Greedy one-to-one match fractions are recomputed at each overlap threshold. Looser thresholds reveal coarse localization.",
+      "evidence": [
+        "checkpoint: uav-pdd2023-baseline-extended-s26 · SHA-256 cc21725c9f5b309b0a4e71bdc9c539a99c2e67b73f69ba5cd6e10d87836ae261",
+        "checkpoint: uav-pdd2023-proposed-extended-s26 · SHA-256 f9d0246fb307766f0bdd6e43ded3f51e2fae81a997e74dc639fcea5c9bf490ac",
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca"
+      ],
+      "sha256": "da6565f0da161d9857b9fa7aec86dd6fb20c2f03e36b7c1379edfa3c338467d1",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "49-rdd2022-annotated-comparison.png",
+      "group": "Held-out images and activations",
+      "title": "rdd2022 · Annotated examples",
+      "caption": "Fixed selection by annotation count then audit ID. The panels show the five highest-scoring candidates at most. Column headings give actual totals.",
+      "evidence": [
+        "train/images/Czech_000031.jpg",
+        "train/images/Czech_000098.jpg",
+        "train/images/Czech_000113.jpg",
+        "checkpoint: rdd2022-baseline-s26 · SHA-256 4137014c8fde54f76e4973472b78f1d11db5da7f8c0735fcc942b3ce3664384b",
+        "checkpoint: rdd2022-proposed-s26 · SHA-256 610aceb99da1d3387688e52fc7772d87a6273075e0210aea5985cf9b3cc6b392"
+      ],
+      "sha256": "3e011562a2717d3042a5239b0db81bec322455735082ca8788d8539f809687cc",
+      "imagery": "rdd2022",
+      "model_result": true
+    },
+    {
+      "file": "50-rdd2022-background-comparison.png",
+      "group": "Held-out images and activations",
+      "title": "rdd2022 · Background examples",
+      "caption": "Fixed selection by annotation count then audit ID. The panels show the five highest-scoring candidates at most. Column headings give actual totals.",
+      "evidence": [
+        "train/images/Czech_000014.jpg",
+        "train/images/Czech_000043.jpg",
+        "train/images/Czech_000044.jpg",
+        "checkpoint: rdd2022-baseline-s26 · SHA-256 4137014c8fde54f76e4973472b78f1d11db5da7f8c0735fcc942b3ce3664384b",
+        "checkpoint: rdd2022-proposed-s26 · SHA-256 610aceb99da1d3387688e52fc7772d87a6273075e0210aea5985cf9b3cc6b392"
+      ],
+      "sha256": "47e770518faff4f7d0b45c7dad61c307507927d12e8e3faf77a9c4dea846a859",
+      "imagery": "rdd2022",
+      "model_result": true
+    },
+    {
+      "file": "51-uav-pdd2023-annotated-comparison.png",
+      "group": "Held-out images and activations",
+      "title": "uav-pdd2023 · Annotated examples",
+      "caption": "Fixed selection by annotation count then audit ID. The panels show the five highest-scoring candidates at most. Column headings give actual totals.",
+      "evidence": [
+        "JPEGImages/lr_00026_bottom_right.jpg",
+        "JPEGImages/lr_00008_top_left.jpg",
+        "JPEGImages/lr_00026_top_right.jpg",
+        "checkpoint: uav-pdd2023-baseline-extended-s26 · SHA-256 cc21725c9f5b309b0a4e71bdc9c539a99c2e67b73f69ba5cd6e10d87836ae261",
+        "checkpoint: uav-pdd2023-proposed-extended-s26 · SHA-256 f9d0246fb307766f0bdd6e43ded3f51e2fae81a997e74dc639fcea5c9bf490ac"
+      ],
+      "sha256": "9099273c112ebe491d14f7c398f99e18815fde5627300af1622cd66ce0574e7f",
+      "imagery": "uav-pdd2023",
+      "model_result": true
+    },
+    {
+      "file": "52-rdd2022-ground-truth-atlas.png",
+      "group": "Held-out images and activations",
+      "title": "rdd2022 ground-truth detail",
+      "caption": "These are dataset annotations on selected held-out crops. Empty tiles mark classes absent from the test view.",
+      "evidence": [
+        "train/images/Czech_000125.jpg",
+        "train/images/Czech_000113.jpg"
+      ],
+      "sha256": "5b1dfd6f7854b0a923e388b64d2bc3a9d6fcd3596e1bfbc976b2a92e4a66c48b",
+      "imagery": "rdd2022",
+      "model_result": false
+    },
+    {
+      "file": "53-uav-pdd2023-ground-truth-atlas.png",
+      "group": "Held-out images and activations",
+      "title": "uav-pdd2023 ground-truth detail",
+      "caption": "These are dataset annotations on selected held-out crops. Empty tiles mark classes absent from the test view.",
+      "evidence": [
+        "JPEGImages/lr_00007_top_left.jpg",
+        "JPEGImages/lr_00008_top_left.jpg",
+        "JPEGImages/lr_00007_top_left.jpg"
+      ],
+      "sha256": "8afb31042897fc70456ddb012f18dfe9e5470451081821075b541a381107c754",
+      "imagery": "uav-pdd2023",
+      "model_result": false
+    },
+    {
+      "file": "54-uav-low-confidence-matches.png",
+      "group": "Held-out images and activations",
+      "title": "Low-confidence aerial localization matches",
+      "caption": "Selected actual IoU ≥ 0.50, class-correct matches provide a visual check. This intentionally selected plate does not represent typical accuracy.",
+      "evidence": [
+        "JPEGImages/lr_00004_bottom_left.jpg",
+        "JPEGImages/lr_00008_bottom_left.jpg",
+        "JPEGImages/lr_00008_bottom_left.jpg",
+        "JPEGImages/lr_00008_bottom_left.jpg",
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca"
+      ],
+      "sha256": "1e6629b6c4308d6549ab01b2934ba5671f451af8eb4e4a4196954dd7ccb35e9b",
+      "imagery": "uav-pdd2023",
+      "model_result": true
+    },
+    {
+      "file": "55-measured-iou-example.png",
+      "group": "Held-out images and activations",
+      "title": "IoU on a measured prediction",
+      "caption": "An actual class-correct pair at confidence 0.00062. The normalized intersection area is 0.023382 and union 0.038610.",
+      "evidence": [
+        "JPEGImages/lr_00008_bottom_left.jpg",
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca"
+      ],
+      "sha256": "3b1fa56a64e0cfe6e4fccc331b9bb8aecab9e66b0e0f804c0231d71ce19a7e94",
+      "imagery": "uav-pdd2023",
+      "model_result": true
+    },
+    {
+      "file": "56-uav-grad-cam.png",
+      "group": "Held-out images and activations",
+      "title": "Detector Grad-CAM on an aerial tile",
+      "caption": "Standard Grad-CAM uses gradients of the highest pre-NMS score for the labeled class at layer 9. Heatmaps are normalized independently. Activations do not indicate a correct detection.",
+      "evidence": [
+        "JPEGImages/lr_00026_bottom_right.jpg",
+        "checkpoint: uav-pdd2023-baseline-extended-s26 · SHA-256 cc21725c9f5b309b0a4e71bdc9c539a99c2e67b73f69ba5cd6e10d87836ae261",
+        "checkpoint: uav-pdd2023-proposed-dense-s26 · SHA-256 26310494636adac733da10eeebe7be4b049b39f2529da9b008fd734f9cca93ca"
+      ],
+      "sha256": "387373c03be9ba04350490a4c397573fd5f5ee6e88eacecd6483d29c211e8711",
+      "imagery": "uav-pdd2023",
+      "model_result": true
+    },
+    {
+      "file": "57-width-controlled-320-overlays.png",
+      "group": "Held-out images and activations",
+      "title": "Fresh 320 px aerial overlay comparison",
+      "caption": "The same label-rich held-out tiles are shown across all three freshly trained architectures. Each panel draws up to five actual candidates.",
+      "evidence": [
+        "JPEGImages/lr_00026_bottom_right.jpg",
+        "JPEGImages/lr_00008_top_left.jpg",
+        "JPEGImages/lr_00026_top_right.jpg",
+        "checkpoint: uav-pdd2023-baseline-s26 · SHA-256 5ede7388b9bff7d652209afffd92fd7fff45338cce445c0f48befbc4f3b72dec",
+        "checkpoint: uav-pdd2023-p2-matched-s26 · SHA-256 4c5f002957c5811736a2b98d80cec9f7c9dff99320ad38aaa60eb0947de5cc8b",
+        "checkpoint: uav-pdd2023-proposed-matched-s26 · SHA-256 160ea0d2f6980471c5ac8b9383d920c24732e029feffcdacb983347f5afe4b05"
+      ],
+      "sha256": "0a01fa73ac4fc845c90c6246f0a4535919a2c7c446d5f3185535d039e46c8b6f",
+      "imagery": "uav-pdd2023",
+      "model_result": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "variant": "p2-matched",
+  "dataset": "uav-pdd2023",
+  "seed": 26,
+  "inputs_sha256": {
+    "uav-pdd2023.yaml": "fec04f0bb116ee52cf9d0405a3167bfdadfec4b09b8456e89aeb561d269972e7",
+    "gallery-320.yaml": "ca7476d2870f017696bd1ab57add1dd5ebe6f563dfcd55fdf871ad7e24b508e0",
+    "p2-matched.yaml": "df736c354bfd638aca2f23b183fb0ba6f3f78e4e914a0a32090da4b58e05f960",
+    "audit.json": "4bb13c8add2869a569ed1e58f52efebab954803456202df948a798e307eb23b3"
+  },
+  "epochs": 6,
+  "training_imgsz": 320,
+  "training_batch": 8,
+  "optimizer": "AdamW",
+  "training_settings_sha256": "ca7476d2870f017696bd1ab57add1dd5ebe6f563dfcd55fdf871ad7e24b508e0",
+  "torch": "2.5.1+cpu",
+  "ultralytics": "8.3.70",
+  "cuda": null,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "split_protocol": "provisional"
+}

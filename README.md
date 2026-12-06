@@ -4,6 +4,8 @@ A YOLOv8n research implementation for four road damage classes. The experiment m
 
 [Results and experiment status](results/README.md) · [Literature comparison](references/LITERATURE.md) · [Dataset sources and taxonomy](datasets/README.md) · [Inspection workflow](docs/INSPECTION_WORKFLOW.md) · [Critical analysis and diagnostics](docs/CRITICAL_ANALYSIS.md)
 
+[Architecture and results gallery](#architecture-and-results-gallery) · [Reproduce the figures](docs/FIGURE_GALLERY.md)
+
 The repository includes measured CPU pilot reports for RDD2022 Czech and UAV-PDD2023 v4. The split inventory documents how many labels support each result.
 
 ![Box counts by dataset, class and split](results/pilot/inventory/split_inventory.png)
@@ -144,4 +146,387 @@ Windows CPU checks exercise image and video inspection, malformed-input isolatio
 | `results/` | Pilot measurements, scale audit and checkpoint replays |
 | `application/`, `inspection/` | Streamlit views, batch CLI, inspection service, SQLite review history and exports |
 | `references/`, `docs/` | Literature table and project plan |
+| `gallery/` | Architecture plots, measured training panels, diagnostic replay, qualitative overlays and README generation |
 | `scripts/`, `tests/` | Dataset download, environment checks and automated tests |
+
+<!-- ITS26_GALLERY_START -->
+
+## Architecture and results gallery
+
+**57 original figures** including 43 drawn from training or evaluated checkpoints. The experiments use small, provisional subsets. Captions distinguish measured training and inference from architecture diagrams and label audits.
+
+<details open>
+<summary><strong>Architecture (7 figures)</strong></summary>
+
+**Figure 1. Baseline architecture**
+
+![Baseline architecture](results/gallery/01-baseline-layer-graph.png)
+
+Layer indices, skip connections and the Detect inputs come from the actual model configuration.
+
+**Figure 2. Proposed architecture**
+
+![Proposed architecture](results/gallery/02-proposed-layer-graph.png)
+
+Layer indices, skip connections and the Detect inputs come from the actual model configuration.
+
+**Figure 3. Proposed-Matched architecture**
+
+![Proposed-Matched architecture](results/gallery/03-proposed-matched-layer-graph.png)
+
+Layer indices, skip connections and the Detect inputs come from the actual model configuration.
+
+**Figure 4. SimAM feature reweighting**
+
+![SimAM feature reweighting](results/gallery/04-simam-flow.png)
+
+The diagram follows the post-SPPF SimAM computation. The operation adds no trainable parameters.
+
+**Figure 5. Weighted feature concatenation**
+
+![Weighted feature concatenation](results/gallery/05-fusion-flow.png)
+
+The initial weights preserve ordinary concatenation. The scalar weights are shared across spatial locations.
+
+**Figure 6. Detection tower width and grid cells**
+
+![Detection tower width and grid cells](results/gallery/06-head-width-and-cells.png)
+
+Width-matched configurations retain the baseline classification-tower width while adding the stride-4 grid.
+
+**Figure 7. Learned fusion contributions**
+
+![Learned fusion contributions](results/gallery/07-trained-fusion-weights.png)
+
+Normalized scalar shares recovered from the trained Czech proposed weights. These weights do not measure feature importance.
+
+</details>
+
+<details>
+<summary><strong>Training and validation (16 figures)</strong></summary>
+
+**Figure 8. Training history · pooled-baseline-s26**
+
+![Training history · pooled-baseline-s26](results/gallery/08-pooled-baseline-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on pooled. Peak validation mAP@50 was 0.0000.
+
+**Figure 9. Training history · pooled-proposed-s26**
+
+![Training history · pooled-proposed-s26](results/gallery/09-pooled-proposed-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on pooled. Peak validation mAP@50 was 0.0000.
+
+**Figure 10. Training history · rdd2022-attention-s26**
+
+![Training history · rdd2022-attention-s26](results/gallery/10-rdd2022-attention-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the attention run on rdd2022. Peak validation mAP@50 was 0.0000.
+
+**Figure 11. Training history · rdd2022-balanced-proposed-s26**
+
+![Training history · rdd2022-balanced-proposed-s26](results/gallery/11-rdd2022-balanced-proposed-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on rdd2022-balanced. Peak validation mAP@50 was 0.0000.
+
+**Figure 12. Training history · rdd2022-baseline-s26**
+
+![Training history · rdd2022-baseline-s26](results/gallery/12-rdd2022-baseline-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on rdd2022. Peak validation mAP@50 was 0.0000.
+
+**Figure 13. Training history · rdd2022-fusion-s26**
+
+![Training history · rdd2022-fusion-s26](results/gallery/13-rdd2022-fusion-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the fusion run on rdd2022. Peak validation mAP@50 was 0.0000.
+
+**Figure 14. Training history · rdd2022-p2-s26**
+
+![Training history · rdd2022-p2-s26](results/gallery/14-rdd2022-p2-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the p2 run on rdd2022. Peak validation mAP@50 was 0.0000.
+
+**Figure 15. Training history · rdd2022-proposed-s26**
+
+![Training history · rdd2022-proposed-s26](results/gallery/15-rdd2022-proposed-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on rdd2022. Peak validation mAP@50 was 0.0000.
+
+**Figure 16. Training history · uav-pdd2023-baseline-extended-s26**
+
+![Training history · uav-pdd2023-baseline-extended-s26](results/gallery/16-uav-pdd2023-baseline-extended-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 17. Training history · uav-pdd2023-baseline-s26**
+
+![Training history · uav-pdd2023-baseline-s26](results/gallery/17-uav-pdd2023-baseline-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 18. Training history · uav-pdd2023-proposed-dense-s26**
+
+![Training history · uav-pdd2023-proposed-dense-s26](results/gallery/18-uav-pdd2023-proposed-dense-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 19. Training history · uav-pdd2023-proposed-extended-s26**
+
+![Training history · uav-pdd2023-proposed-extended-s26](results/gallery/19-uav-pdd2023-proposed-extended-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 20. Training history · uav-pdd2023-proposed-s26**
+
+![Training history · uav-pdd2023-proposed-s26](results/gallery/20-uav-pdd2023-proposed-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 21. Training history · 320 px · uav-pdd2023-baseline-s26**
+
+![Training history · 320 px · uav-pdd2023-baseline-s26](results/gallery/21-320-uav-pdd2023-baseline-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the baseline run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 22. Training history · 320 px · uav-pdd2023-p2-matched-s26**
+
+![Training history · 320 px · uav-pdd2023-p2-matched-s26](results/gallery/22-320-uav-pdd2023-p2-matched-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the p2-matched run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+**Figure 23. Training history · 320 px · uav-pdd2023-proposed-matched-s26**
+
+![Training history · 320 px · uav-pdd2023-proposed-matched-s26](results/gallery/23-320-uav-pdd2023-proposed-matched-s26.png)
+
+Measured epoch-level losses, validation AP, learning rate, and elapsed time for the proposed-matched run on uav-pdd2023. Peak validation mAP@50 was 0.0000.
+
+</details>
+
+<details>
+<summary><strong>Ablations and comparisons (9 figures)</strong></summary>
+
+**Figure 24. Five-way Czech architecture ablation**
+
+![Five-way Czech architecture ablation](results/gallery/24-czech-ablation-metrics.png)
+
+All five measured accuracy rows were zero on this provisional test set.
+
+**Figure 25. Measured model and checkpoint footprint**
+
+![Measured model and checkpoint footprint](results/gallery/25-ablation-model-footprint.png)
+
+Parameter counts come from the fused inference graphs. The checkpoint bytes come from the actual local weight files.
+
+**Figure 26. Czech pilot CPU timing breakdown**
+
+![Czech pilot CPU timing breakdown](results/gallery/26-czech-runtime-breakdown.png)
+
+Validation timings are stage measurements. Batch-one timing additionally includes file decoding and is based on eight timed images.
+
+**Figure 27. Individual and pooled source-to-target matrix**
+
+![Individual and pooled source-to-target matrix](results/gallery/27-source-target-matrix.png)
+
+Cells show measured mAP@50:95. Source-to-source transfer uses the shared audit, while pooled rows evaluate held-out source views.
+
+**Figure 28. Matched baseline and proposed validation losses**
+
+![Matched baseline and proposed validation losses](results/gallery/28-extended-uav-validation.png)
+
+The curves are compared under the same pilot schedule. A loss decrease alone does not establish an AP gain.
+
+**Figure 29. Balancing ablation validation losses**
+
+![Balancing ablation validation losses](results/gallery/29-balanced-ablation-loss.png)
+
+Both runs share the same held-out data. The oversampling intervention changes training exposures, and both models measured zero test AP.
+
+**Figure 30. 320 px width-controlled UAV ablation**
+
+![320 px width-controlled UAV ablation](results/gallery/30-width-controlled-uav-ablation.png)
+
+Baseline, width-matched P2, and width-matched proposed trained on the same UAV data and schedule. Scores are held-out smoke measurements.
+
+**Figure 31. Final train-to-validation loss gaps**
+
+![Final train-to-validation loss gaps](results/gallery/31-czech-loss-gaps.png)
+
+Three measured objective gaps by architecture. The pilot sample is too small to interpret these gaps as generalization performance.
+
+**Figure 32. 320 px width-controlled training trajectories**
+
+![320 px width-controlled training trajectories](results/gallery/32-width-controlled-optimization.png)
+
+The three variants share image size, dataset, seed and training schedule. Each marker is a logged epoch.
+
+</details>
+
+<details>
+<summary><strong>Dataset and split audit (6 figures)</strong></summary>
+
+**Figure 33. Images by split and dataset**
+
+![Images by split and dataset](results/gallery/33-split-image-counts.png)
+
+Counts of included records in each provisional split. The two test subsets contain 11 Czech and 15 UAV images.
+
+**Figure 34. Held-out class support**
+
+![Held-out class support](results/gallery/34-test-class-support.png)
+
+Class support is counted from the ground truth. No pothole labels occur in either pilot test set.
+
+**Figure 35. Projected box size by input resolution**
+
+![Projected box size by input resolution](results/gallery/35-projected-box-scale.png)
+
+The same held-out annotations are projected at 160, 320 and 640 pixels. Size bins use area cutoffs of 32² and 96² pixels².
+
+**Figure 36. Projected box width and height**
+
+![Projected box width and height](results/gallery/36-box-width-height.png)
+
+Each point is one measured ground-truth box. The log axes show very thin boxes that an area bin alone can hide.
+
+**Figure 37. Ground-truth density per test image**
+
+![Ground-truth density per test image](results/gallery/37-label-density.png)
+
+Empirical distributions of annotated boxes per image, including backgrounds. Image-level samples should not be treated as independent boxes.
+
+**Figure 38. Training-list class exposures**
+
+![Training-list class exposures](results/gallery/38-oversampling-exposures.png)
+
+Repeated training images increase exposure for minority classes. These counts represent list entries, with original images retained.
+
+</details>
+
+<details>
+<summary><strong>Confidence and localization diagnostics (10 figures)</strong></summary>
+
+**Figure 39. Precision versus confidence**
+
+![Precision versus confidence](results/gallery/39-dense-precision.png)
+
+Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.
+
+**Figure 40. Recall versus confidence**
+
+![Recall versus confidence](results/gallery/40-dense-recall.png)
+
+Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.
+
+**Figure 41. F1 versus confidence**
+
+![F1 versus confidence](results/gallery/41-dense-f1.png)
+
+Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.
+
+**Figure 42. Precision–recall by observed class**
+
+![Precision–recall by observed class](results/gallery/42-dense-pr.png)
+
+Measured score groups from post-NMS predictions down to 0.0001. The axes expose the low-score region. Unsupported classes are omitted.
+
+**Figure 43. Best geometric overlap per target**
+
+![Best geometric overlap per target](results/gallery/43-best-localization-overlap.png)
+
+Each target is paired with its highest-IoU available candidate for this diagnostic. Candidate reuse is allowed here.
+
+**Figure 44. Class and background confusion matrix**
+
+![Class and background confusion matrix](results/gallery/44-background-confusion.png)
+
+Unmatched predictions enter the background row and unmatched labels enter the missed column. Cell text shows raw counts.
+
+**Figure 45. Confidence, class and IoU constraints**
+
+![Confidence, class and IoU constraints](results/gallery/45-score-class-iou-constraints.png)
+
+The replay changes one matching constraint at a time. Relaxed localization and class-agnostic checks are exploratory diagnostics.
+
+**Figure 46. Aerial post-NMS confidence distributions**
+
+![Aerial post-NMS confidence distributions](results/gallery/46-uav-score-distributions.png)
+
+The ECDFs include actual candidates above the 0.0001 replay floor. They summarize scores independently of matching.
+
+**Figure 47. Confidence on Czech background images**
+
+![Confidence on Czech background images](results/gallery/47-background-max-confidence.png)
+
+A zero means the replay emitted no candidate above the floor for that image. Backgrounds are defined by the mapped annotations.
+
+**Figure 48. Sensitivity to the IoU match threshold**
+
+![Sensitivity to the IoU match threshold](results/gallery/48-iou-sensitivity.png)
+
+Greedy one-to-one match fractions are recomputed at each overlap threshold. Looser thresholds reveal coarse localization.
+
+</details>
+
+<details>
+<summary><strong>Held-out images and activations (9 figures)</strong></summary>
+
+**Figure 49. rdd2022 · Annotated examples**
+
+![rdd2022 · Annotated examples](results/gallery/49-rdd2022-annotated-comparison.png)
+
+Fixed selection by annotation count then audit ID. The panels show the five highest-scoring candidates at most. Column headings give actual totals. [RDD2022 Czech, Arya et al.](https://doi.org/10.6084/m9.figshare.21431547.v1) · resized and annotated · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+**Figure 50. rdd2022 · Background examples**
+
+![rdd2022 · Background examples](results/gallery/50-rdd2022-background-comparison.png)
+
+Fixed selection by annotation count then audit ID. The panels show the five highest-scoring candidates at most. Column headings give actual totals. [RDD2022 Czech, Arya et al.](https://doi.org/10.6084/m9.figshare.21431547.v1) · resized and annotated · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+**Figure 51. uav-pdd2023 · Annotated examples**
+
+![uav-pdd2023 · Annotated examples](results/gallery/51-uav-pdd2023-annotated-comparison.png)
+
+Fixed selection by annotation count then audit ID. The panels show the five highest-scoring candidates at most. Column headings give actual totals. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Figure 52. rdd2022 ground-truth detail**
+
+![rdd2022 ground-truth detail](results/gallery/52-rdd2022-ground-truth-atlas.png)
+
+These are dataset annotations on selected held-out crops. Empty tiles mark classes absent from the test view. [RDD2022 Czech, Arya et al.](https://doi.org/10.6084/m9.figshare.21431547.v1) · resized and annotated · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+**Figure 53. uav-pdd2023 ground-truth detail**
+
+![uav-pdd2023 ground-truth detail](results/gallery/53-uav-pdd2023-ground-truth-atlas.png)
+
+These are dataset annotations on selected held-out crops. Empty tiles mark classes absent from the test view. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Figure 54. Low-confidence aerial localization matches**
+
+![Low-confidence aerial localization matches](results/gallery/54-uav-low-confidence-matches.png)
+
+Selected actual IoU ≥ 0.50, class-correct matches provide a visual check. This intentionally selected plate does not represent typical accuracy. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Figure 55. IoU on a measured prediction**
+
+![IoU on a measured prediction](results/gallery/55-measured-iou-example.png)
+
+An actual class-correct pair at confidence 0.00062. The normalized intersection area is 0.023382 and union 0.038610. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Figure 56. Detector Grad-CAM on an aerial tile**
+
+![Detector Grad-CAM on an aerial tile](results/gallery/56-uav-grad-cam.png)
+
+Standard Grad-CAM uses gradients of the highest pre-NMS score for the labeled class at layer 9. Heatmaps are normalized independently. Activations do not indicate a correct detection. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Figure 57. Fresh 320 px aerial overlay comparison**
+
+![Fresh 320 px aerial overlay comparison](results/gallery/57-width-controlled-320-overlays.png)
+
+The same label-rich held-out tiles are shown across all three freshly trained architectures. Each panel draws up to five actual candidates. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</details>
+
+[Source manifest and SHA-256 hashes](results/gallery/manifest.json)
+
+<!-- ITS26_GALLERY_END -->
