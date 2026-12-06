@@ -1,0 +1,55 @@
+name: Hosted research checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hosted-research.yml"
+  workflow_dispatch:
+    inputs:
+      pilot:
+        description: Run the RDD2022 Czech CPU ablations after tests
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU runtime
+        run: |
+          python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Run the test suite
+        run: python -m pytest -q
+      - name: Verify captioned gallery
+        run: python -m gallery.verify results/gallery --readme README.md
+      - name: Run the Czech pilot
+        if: github.event_name == 'push' || inputs.pilot
+        run: |
+          python -m scripts.fetch_rdd2022 Czech datasets/raw/czech.zip
+          unzip -q datasets/raw/czech.zip -d datasets/raw
+          python -m data.prepare --source rdd2022=datasets/raw/Czech --output datasets/prepared/hosted-czech --allow-provisional --skip-invalid --limit 96 --balance 4
+          python -m experiments.matrix --prepared datasets/prepared/hosted-czech --output results/hosted-pilot --settings configs/gallery-320.yaml --device cpu --epochs 2 --imgsz 160 --batch 4 --train-views rdd2022 --test-views rdd2022 --variants baseline proposed-matched --seeds 42 43 44 --benchmark-frames 10
+          python -m evaluation.compare --reports results/hosted-pilot/reports --output results/hosted-pilot/summary
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.pilot
+        with:
+          name: hosted-czech-reports
+          path: |
+            results/hosted-pilot/reports
+            results/hosted-pilot/summary
+            results/hosted-pilot/runs/*/results.csv
+            results/hosted-pilot/runs/*/provenance.json
+          if-no-files-found: error
