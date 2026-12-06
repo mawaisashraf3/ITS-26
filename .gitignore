@@ -1,0 +1,14 @@
+/Base/
+/.venv/
+/datasets/raw/
+/datasets/prepared/
+/results/runs/
+/results/weights/
+/results/reports/
+/results/smoke-local/
+*.pt
+*.zip
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+/.test-tmp/

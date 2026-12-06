@@ -1,0 +1,14 @@
+epochs: 3
+imgsz: 160
+batch: 8
+workers: 0
+optimizer: AdamW
+lr0: 0.001
+amp: false
+deterministic: true
+pretrained: false
+warmup_epochs: 0
+mosaic: 0.0
+flipud: 0.0
+fliplr: 0.5
+close_mosaic: 0
