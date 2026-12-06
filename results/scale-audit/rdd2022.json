@@ -1,0 +1,91 @@
+{
+  "dataset": "rdd2022",
+  "method": "area after aspect-preserving scaling, before augmentation",
+  "area_cutoffs_px2": [
+    1024,
+    9216
+  ],
+  "rows": [
+    {
+      "split": "train",
+      "image_size": 160,
+      "images": 74,
+      "boxes": 37,
+      "small": 33,
+      "medium": 4,
+      "large": 0
+    },
+    {
+      "split": "val",
+      "image_size": 160,
+      "images": 11,
+      "boxes": 7,
+      "small": 7,
+      "medium": 0,
+      "large": 0
+    },
+    {
+      "split": "test",
+      "image_size": 160,
+      "images": 11,
+      "boxes": 7,
+      "small": 6,
+      "medium": 1,
+      "large": 0
+    },
+    {
+      "split": "train",
+      "image_size": 320,
+      "images": 74,
+      "boxes": 37,
+      "small": 18,
+      "medium": 19,
+      "large": 0
+    },
+    {
+      "split": "val",
+      "image_size": 320,
+      "images": 11,
+      "boxes": 7,
+      "small": 6,
+      "medium": 1,
+      "large": 0
+    },
+    {
+      "split": "test",
+      "image_size": 320,
+      "images": 11,
+      "boxes": 7,
+      "small": 4,
+      "medium": 3,
+      "large": 0
+    },
+    {
+      "split": "train",
+      "image_size": 640,
+      "images": 74,
+      "boxes": 37,
+      "small": 2,
+      "medium": 28,
+      "large": 7
+    },
+    {
+      "split": "val",
+      "image_size": 640,
+      "images": 11,
+      "boxes": 7,
+      "small": 1,
+      "medium": 5,
+      "large": 1
+    },
+    {
+      "split": "test",
+      "image_size": 640,
+      "images": 11,
+      "boxes": 7,
+      "small": 0,
+      "medium": 6,
+      "large": 1
+    }
+  ]
+}

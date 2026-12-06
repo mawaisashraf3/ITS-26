@@ -1,6 +1,7 @@
 """Aggregate completed reports and chart comparisons without filling missing runs."""
 import argparse
 import json
+import logging
 from pathlib import Path
 
 import matplotlib
@@ -15,7 +16,13 @@ COLUMNS = ["training_dataset", "evaluation_dataset", "variant", "split", "split_
 def load_reports(folder):
     rows = []
     for path in sorted(folder.rglob("metrics.json")):
-        report = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            logging.getLogger(__name__).warning("Skipping unreadable evaluation report %s", path)
+            continue
+        if not isinstance(report, dict):
+            continue
         if set(COLUMNS + ["map50_95", "map50"]).issubset(report):
             rows.append({**report, "report": str(path.relative_to(folder))})
     return pd.DataFrame(rows)

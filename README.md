@@ -2,7 +2,7 @@
 
 A YOLOv8n research implementation for four road damage classes. The experiment matrix tests a stride-4 head, parameter-free attention, and weighted feature fusion under a shared dataset split. RDD2022 is the primary benchmark. RDD2020 and UAV-PDD2023 provide compatible external detection domains.
 
-[Results and experiment status](results/README.md) · [Literature comparison](references/LITERATURE.md) · [Dataset sources and taxonomy](datasets/README.md) · [Implementation plan](docs/IMPLEMENTATION.md)
+[Results and experiment status](results/README.md) · [Literature comparison](references/LITERATURE.md) · [Dataset sources and taxonomy](datasets/README.md) · [Inspection workflow](docs/INSPECTION_WORKFLOW.md) · [Critical analysis and diagnostics](docs/CRITICAL_ANALYSIS.md)
 
 The repository includes measured CPU pilot reports for RDD2022 Czech and UAV-PDD2023 v4. The split inventory documents how many labels support each result.
 
@@ -30,7 +30,7 @@ flowchart LR
     P -. P2 variants .-> D
 ```
 
-**P2.** An extra branch upsamples the stride-8 neck feature and combines it with the stride-4 backbone output. It supplies four times as many spatial cells as P3 for the same image dimensions. The stock Detect implementation sizes its classification towers from its first input. Adding a 32-channel P2 input first also reduces the shared tower width from 64 to 32 channels. The P2 ablation measures that complete head configuration.
+**P2.** An extra branch upsamples the stride-8 neck feature and combines it with the stride-4 backbone output. It supplies four times as many spatial cells as P3 for the same image dimensions. The stock Detect implementation sizes its classification towers from its first input. Adding a 32-channel P2 input first also reduces the shared tower width from 64 to 32 channels. The P2 pilot measures that complete head configuration. Optional `p2-matched` and `proposed-matched` configs retain the original P3–P5 tower shapes. The default matrix still reproduces the five pilot variants.
 
 **SimAM.** The spatial gate computes each activation's squared deviation relative to its channel's variance. It reweights the SPPF output with a sigmoid and has zero learned parameters.
 
@@ -119,20 +119,29 @@ Forward-pass timing uses Ultralytics' validation profiling. The separate end-to-
 python -m streamlit run application/app.py
 ```
 
-The dashboard reads `results/runs/*/weights/best.pt`, local `results/weights/*.pt` and `results/reports/**/metrics.json`. Set `ITS26_RESULTS` to point to a different results directory. To review the benchmark folder, use `$env:ITS26_RESULTS = "results/benchmark"` in PowerShell or `export ITS26_RESULTS=results/benchmark` in Bash before starting Streamlit. Load checkpoints produced by this project or from a trusted source, since PyTorch checkpoints can contain executable pickle objects. The app uses locally available trained checkpoints, compares up to two models on a still image, and exports annotated PNGs and H.264 MP4s. Video export processes each frame and produces a silent video. Confidence sets the minimum score and NMS IoU sets the box-suppression overlap threshold.
+Submit route-tagged images and video, compare up to two checkpoints on uploaded images, then use the persistent review queue to record a human disposition. Each inspection can export annotated media, observations CSV, and provenance and review JSON together. The CLI shares the same storage and processing code.
+
+```sh
+python -m inspection.cli models
+python -m inspection.cli run survey/ --route Route-17 --checkpoint runs/rdd2022-proposed-s26/weights/best.pt
+python -m inspection.cli queue --status pending
+```
+
+Set `ITS26_RESULTS` to select the checkpoint and report directory and `ITS26_INSPECTIONS` to select the private SQLite and artifact store. The app reads `results/runs/*/weights/best.pt`, `results/weights/*.pt`, and the experiment reports. Video export supports frame sampling and produces a silent H.264 MP4. [Setup, batch exports, and review workflow](docs/INSPECTION_WORKFLOW.md).
 
 ## 7. Verification
 
-The Windows CPU run passed all 15 automated tests. The Streamlit dashboard rendered the measured reports, and a locally trained checkpoint was used to verify PNG export and a three-frame H.264 MP4 export. CUDA execution and Linux runtime tests remain pending.
+Windows CPU checks exercise image and video inspection, malformed-input isolation, review conflicts and artifact downloads. An end-to-end batch used a real locally trained checkpoint with valid image and video inputs and a corrupt file. CUDA execution and Linux runtime tests remain pending. The pilot remains a smoke experiment, with zero held-out mAP at the published operating conditions. [Replayed failure analysis](docs/CRITICAL_ANALYSIS.md).
 
 ## 8. Repository layout
 
 | Directory | Contents |
 | --- | --- |
-| `configs/` | Experiment settings and five architecture graphs |
-| `data/`, `datasets/` | VOC preparation, overlap audit, taxonomy and dataset register |
+| `configs/` | Experiment settings and original and width-matched architecture graphs |
+| `data/`, `datasets/` | VOC preparation, prepared-view verification, overlap audit, taxonomy and dataset register |
 | `models/`, `training/` | Modules, trainer and checkpoint entry points |
-| `evaluation/`, `experiments/` | Metrics, figures and experiment matrix |
-| `results/`, `application/` | Report artifacts, status and Streamlit UI |
+| `evaluation/`, `experiments/` | Metrics, fixed-threshold diagnostics, scale audit, figures and experiment matrix |
+| `results/` | Pilot measurements, scale audit and checkpoint replays |
+| `application/`, `inspection/` | Streamlit views, batch CLI, inspection service, SQLite review history and exports |
 | `references/`, `docs/` | Literature table and project plan |
 | `scripts/`, `tests/` | Dataset download, environment checks and automated tests |

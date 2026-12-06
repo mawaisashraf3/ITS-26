@@ -6,7 +6,8 @@ from torch import nn
 from ultralytics.nn.tasks import DetectionModel
 from ultralytics.models.yolo.detect import DetectionTrainer
 
-VARIANTS = ("baseline", "p2", "attention", "fusion", "proposed")
+PILOT_VARIANTS = ("baseline", "p2", "attention", "fusion", "proposed")
+VARIANTS = (*PILOT_VARIANTS, "p2-matched", "proposed-matched")
 CONFIGS = Path(__file__).resolve().parents[1] / "configs" / "models"
 
 

@@ -1,0 +1,91 @@
+{
+  "dataset": "uav-pdd2023",
+  "method": "area after aspect-preserving scaling, before augmentation",
+  "area_cutoffs_px2": [
+    1024,
+    9216
+  ],
+  "rows": [
+    {
+      "split": "train",
+      "image_size": 160,
+      "images": 57,
+      "boxes": 347,
+      "small": 334,
+      "medium": 13,
+      "large": 0
+    },
+    {
+      "split": "val",
+      "image_size": 160,
+      "images": 24,
+      "boxes": 145,
+      "small": 143,
+      "medium": 2,
+      "large": 0
+    },
+    {
+      "split": "test",
+      "image_size": 160,
+      "images": 15,
+      "boxes": 134,
+      "small": 134,
+      "medium": 0,
+      "large": 0
+    },
+    {
+      "split": "train",
+      "image_size": 320,
+      "images": 57,
+      "boxes": 347,
+      "small": 264,
+      "medium": 82,
+      "large": 1
+    },
+    {
+      "split": "val",
+      "image_size": 320,
+      "images": 24,
+      "boxes": 145,
+      "small": 108,
+      "medium": 37,
+      "large": 0
+    },
+    {
+      "split": "test",
+      "image_size": 320,
+      "images": 15,
+      "boxes": 134,
+      "small": 114,
+      "medium": 20,
+      "large": 0
+    },
+    {
+      "split": "train",
+      "image_size": 640,
+      "images": 57,
+      "boxes": 347,
+      "small": 125,
+      "medium": 194,
+      "large": 28
+    },
+    {
+      "split": "val",
+      "image_size": 640,
+      "images": 24,
+      "boxes": 145,
+      "small": 59,
+      "medium": 76,
+      "large": 10
+    },
+    {
+      "split": "test",
+      "image_size": 640,
+      "images": 15,
+      "boxes": 134,
+      "small": 67,
+      "medium": 63,
+      "large": 4
+    }
+  ]
+}

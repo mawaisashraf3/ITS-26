@@ -19,6 +19,7 @@ from ultralytics.utils.checks import check_imgsz
 import yaml
 
 from data.schema import CLASSES
+from data.verify_prepared import verify_split
 from models.network import RoadModel  # Checkpoints refer to this importable class.
 
 
@@ -47,10 +48,13 @@ def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="
     samples = [(listing.parent / line).resolve() for line in listing.read_text(encoding="utf-8").splitlines()
                if line.strip()]
     initial_samples = len(samples)
+    rows = None
+    if same_audit:
+        rows = json.loads(audit.read_text(encoding="utf-8"))["records"]
+        verify_split(data.parent, rows, data.stem, split, samples)
     if exclude_source:
         if not same_audit:
             raise ValueError("Transfer filtering requires the same audited source inventory used for fitting")
-        rows = json.loads(audit.read_text(encoding="utf-8"))["records"]
         source_groups = {row["group"] for row in rows if row["source"] == exclude_source}
         if not source_groups:
             raise ValueError(f"{exclude_source} is absent from {audit}")

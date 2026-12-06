@@ -79,3 +79,17 @@ def test_shared_images_never_cross_release_splits(tmp_path):
         pooled = (destination / f"pooled-{split}.txt").read_text().splitlines()
         individual = (destination / f"rdd2022-{split}.txt").read_text().splitlines()
         assert len(pooled) == len(individual)
+
+
+def test_prepared_verifier_detects_label_changes(tmp_path):
+    from data.verify_prepared import verify
+
+    source = make_source(tmp_path / "source")
+    destination = tmp_path / "prepared"
+    prepare({"rdd2022": source}, destination, allow_provisional=True)
+    yaml_path = destination / "rdd2022.yaml"
+    assert verify(yaml_path, pixels=True)["test"]["images"] > 0
+    label = next((destination / "labels" / "test").glob("*.txt"))
+    label.write_text("0 0.5 0.5 0.1 0.1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="differs from the audit"):
+        verify(yaml_path)

@@ -7,7 +7,7 @@ import sys
 
 from data.schema import MAPPINGS
 from evaluation.evaluate import NoIndependentSamples, evaluate
-from models.network import VARIANTS
+from models.network import PILOT_VARIANTS, VARIANTS
 
 
 def main():
@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[26, 42, 97])
     parser.add_argument("--train-views", nargs="+", default=["rdd2022"])
     parser.add_argument("--test-views", nargs="+", default=["rdd2022"])
-    parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
+    parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(PILOT_VARIANTS))
     args = parser.parse_args()
     args.prepared = args.prepared.resolve(strict=True)
     args.output = args.output.resolve()

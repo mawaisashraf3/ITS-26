@@ -9,6 +9,7 @@ import torch
 import ultralytics
 import yaml
 
+from data.verify_prepared import verify
 from models.network import CONFIGS, VARIANTS, RoadTrainer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,9 @@ def main():
     if not args.data:
         parser.error("--data is required for a new run")
     data = args.data.resolve(strict=True)
+    audit = data.parent / "audit.json"
+    if audit.exists():
+        verify(data)
     config = yaml.safe_load(args.settings.read_text(encoding="utf-8"))
     config.update({key: value for key, value in vars(args).items()
                    if key in {"epochs", "imgsz", "batch", "workers"} and value is not None})
@@ -41,7 +45,6 @@ def main():
                   project=str(args.project.resolve()), name=args.name or args.variant, device=args.device,
                   seed=args.seed, plots=True, mode="train", task="detect")
     trainer = RoadTrainer(overrides=config)
-    audit = data.parent / "audit.json"
     files = [data, args.settings, Path(config["model"])]
     if audit.exists():
         files.append(audit)
