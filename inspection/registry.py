@@ -17,6 +17,8 @@ def discover(results):
     results = results.resolve()
     for folder, pattern in (("runs", "best.pt"), ("weights", "*.pt")):
         for candidate in sorted((results / folder).rglob(pattern)):
+            if "upstream" in candidate.relative_to(results).parts[:-1]:
+                continue
             target = candidate.resolve()
             if target.is_file() and target.is_relative_to(results / folder):
                 yield candidate.relative_to(results).as_posix()

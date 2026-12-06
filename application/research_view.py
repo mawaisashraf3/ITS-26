@@ -8,7 +8,7 @@ def show_research(reports, report_root):
     else:
         protocol_fields = ["split_protocol", "split", "audit_sha256", "imgsz", "batch", "device"]
         protocol_fields += [key for key in ("epochs", "training_imgsz", "training_batch",
-                                             "training_settings_sha256") if key in reports.columns]
+                                             "training_settings_sha256", "loss_variant", "precision_mode", "initialization_sha256") if key in reports.columns]
         protocols = {index: (key, subset) for index, (key, subset) in
                      enumerate(reports.groupby(protocol_fields, dropna=False))}
         protocol = st.selectbox("Evaluation protocol", protocols,
@@ -26,7 +26,7 @@ def show_research(reports, report_root):
         table = matched[matched["evaluation_dataset"] == target]
         columns = ["training_dataset", "evaluation_dataset", "variant", "seed", "split", "split_protocol",
                    "audit_sha256", "imgsz", "batch", "device", "precision", "recall", "f1_macro",
-                   "map50", "map50_95", "end_to_end_fps"]
+                   "map50", "map50_95", "ap_small", "gflops", "end_to_end_fps"]
         st.dataframe(table.reindex(columns=columns), hide_index=True)
         st.download_button("Download results CSV", table.reindex(columns=columns).to_csv(index=False),
                            "road-damage-results.csv", "text/csv")

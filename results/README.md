@@ -1,5 +1,7 @@
 # Measured CPU pilot results
 
+The [updated Czech CPU cohort](research-update/README.md) records 12 later one-epoch fits with SGD, including three seeds each for YOLOv8n and the integrated candidate. The [Czech–India pilot](research-update/reports/country/README.md) adds bidirectional transfer and within-country controls. The runs below use earlier settings and separate audit receipts.
+
 The three-epoch architecture matrix and balancing check produced **10 trained checkpoints and 20 held-out reports**. The separate 15-epoch UAV runs produced **3 held-out reports**. Both used Python 3.12.14, Ultralytics 8.3.70 and PyTorch 2.5.1 CPU on an Intel Core i5-5300U. Runs used 160-pixel input, batch 8, AdamW and training seed 26.
 
 The pilot used 96 official Czech RDD2022 image/XML pairs and 96 official UAV-PDD2023 v4 pairs. UAV crops with the same parent image name were grouped together. The Czech pilot has no capture-route metadata. The audit found three perceptual edges within the 192 pairs. Cross-source tests used the shared audit and excluded any target group found in the fitting source. RDD2022 held out 11 test images with 7 target boxes. UAV-PDD2023 held out 15 test images with 134 target boxes.
@@ -76,7 +78,7 @@ python -m experiments.matrix --prepared datasets/prepared/road-pilot --output re
 ## 5. Pending research runs
 
 - Full multi-country RDD2022 and RDD2020 training and formal transfer benchmarks. The RDD2020 transfer stopped before a complete image/XML archive was available. RDD2018 requires a separate taxonomy.
-- GPU execution and mixed precision validation, repeated seeds, a dedicated balancing ablation, and scaling to the full UAV-PDD2023 release.
+- CUDA and mixed-precision execution, full-length three-seed training and class-balancing comparisons, and scaling to the full UAV-PDD2023 release.
 - Stronger split evidence from capture metadata across all releases. Crack500, CFD and AigleRN require a separately defined segmentation evaluation.
 
 Local checkpoints are stored under the training run directories. The repository includes measured report JSON, run CSVs and figures.

@@ -1,10 +1,10 @@
 # ITS-26 · Multi-Dataset Road Damage Detection
 
-A YOLOv8n research implementation for four road damage classes. The experiment matrix tests a stride-4 head, parameter-free attention, and weighted feature fusion under a shared dataset split. RDD2022 is the primary benchmark. RDD2020 and UAV-PDD2023 provide compatible external detection domains.
+A PyTorch and YOLOv8 research implementation for four road damage classes. Compare YOLOv8n and YOLOv8s with independent stride-4, attention, reconstruction, feature fusion and sampling variants. RDD2022 is the primary benchmark. RDD2020 and UAV-PDD2023 provide compatible external detection domains.
 
 [Results and experiment status](results/README.md) · [Literature comparison](references/LITERATURE.md) · [Dataset sources and taxonomy](datasets/README.md) · [Inspection workflow](docs/INSPECTION_WORKFLOW.md) · [Critical analysis and diagnostics](docs/CRITICAL_ANALYSIS.md)
 
-[Architecture and results gallery](#architecture-and-results-gallery) · [Reproduce the figures](docs/FIGURE_GALLERY.md)
+[Architecture and results gallery](#architecture-and-results-gallery) · [Research protocol and exact commands](docs/RESEARCH_PROTOCOL.md) · [Reproduce the figures](docs/FIGURE_GALLERY.md) · [Updated CPU ablations](results/research-update/README.md)
 
 The repository includes measured CPU pilot reports for RDD2022 Czech and UAV-PDD2023 v4. The split inventory documents how many labels support each result.
 
@@ -38,7 +38,7 @@ flowchart LR
 
 **Fusion.** Each merge learns one scalar logit per input. The inputs are scaled by a softmax multiplied by the number of inputs and concatenated. Zero initialization yields unit scaling. This tests static branch weighting within the original feature pyramid.
 
-**Optimization.** All variants use the stock Ultralytics YOLOv8 detection loss. The default experiment uses training from scratch and matched augmentations. A separate data-view ablation tests train-only class rebalancing. Capture groups and image overlap are resolved before any train/validation/test assignment.
+**Optimization.** The main matrix uses the stock CIoU, BCE and DFL objective. The YAML plan also includes controlled MPDIoU, focal and class-weighted experiments. A separate data-view ablation tests train-only class rebalancing. Capture groups and image overlap are resolved before dataset assignment. [Independent variants, initialization and protocol](docs/RESEARCH_PROTOCOL.md).
 
 ## 2. Install
 
@@ -96,29 +96,29 @@ Run `python -m scripts.summarize_dataset --audit datasets/prepared/road/audit.js
 ## 4. Train and resume
 
 ```sh
-python -m training.train --variant baseline --data datasets/prepared/road/rdd2022.yaml --name rdd2022-baseline-example-s26 --device 0 --epochs 100 --imgsz 640 --batch 16 --seed 26
-python -m training.train --resume results/runs/rdd2022-baseline-example-s26/weights/last.pt --device 0
+python -m training.train --variant baseline --data datasets/prepared/road/rdd2022.yaml --name rdd2022-baseline-example-s42 --device 0 --epochs 100 --imgsz 640 --batch 8 --seed 42
+python -m training.train --resume results/runs/rdd2022-baseline-example-s42/weights/last.pt --device 0
 ```
 
-`configs/training.yaml` controls augmentation, optimizer, loss defaults inherited from Ultralytics, and mixed precision. Pass `--settings` for another training configuration. Checkpoint resume applies to an interrupted run with saved optimizer state. Ultralytics strips optimizer state when finalizing a run. Each run stores resolved arguments, input hashes, environment and seed, training/validation curves, `results.csv` and weights in its run directory.
+`configs/training.yaml` controls SGD, loss weights, mixed precision and augmentation. Pass `--settings` for another configuration or `--weights` with a trusted local YOLOv8 initialization checkpoint. Resume applies to an interrupted run with saved optimizer state. Each run stores resolved arguments, input hashes, iteration and optimizer-step counts, training curves, `results.csv` and weights.
 
 ## 5. Evaluate, ablate and compare
 
 ```sh
-python -m evaluation.evaluate --weights results/runs/rdd2022-baseline-example-s26/weights/best.pt --data datasets/prepared/road/rdd2022.yaml --output results/reports/rdd2022-baseline-example-s26 --device 0 --imgsz 640 --batch 16
+python -m evaluation.evaluate --weights results/runs/rdd2022-baseline-example-s42/weights/best.pt --data datasets/prepared/road/rdd2022.yaml --output results/reports/rdd2022-baseline-example-s42 --device 0 --imgsz 640 --batch 8 --small-ap
 python -m experiments.matrix --prepared datasets/prepared/road --output results/benchmark --train-views rdd2022 rdd2020 uav-pdd2023 pooled --test-views rdd2022 rdd2020 uav-pdd2023 --device 0
 python -m experiments.matrix --prepared datasets/prepared/road --output results/balance-ablation --train-views rdd2022 rdd2022-balanced --test-views rdd2022 --variants proposed --device 0
 python -m evaluation.compare --reports results/benchmark/reports --output results/benchmark/summary
 ```
 
-For the matrix, start with a fresh output or choose distinct run names. The default seed set is 26, 42, 97 and is held constant across variants. Each report records precision, recall and macro F1 at Ultralytics' F1-selected operating point, mAP50, mAP50–95, AP per observed class, inference-graph parameter count after Conv–BatchNorm fusion and checkpoint bytes. Ultralytics exports precision-recall curves and confusion matrices. Classes absent from the ground truth receive a null per-class AP when appropriate.
+For the matrix, start with a fresh output or choose distinct run names. The default seed set is 42, 43, 44. Each report records precision, recall and macro F1 at Ultralytics' F1-selected operating point, mAP50, mAP50–95, AP per observed class, approximate GFLOPs, fused parameter count and checkpoint bytes. `--small-ap` computes area-restricted AP in original pixel coordinates. Ultralytics exports precision-recall curves and confusion matrices. A class with zero ground-truth support receives null AP.
 
 Forward-pass timing uses Ultralytics' validation profiling. The separate end-to-end benchmark uses batch-one file decoding, preprocessing, inference and postprocessing after warmup. Compare throughput only with matching hardware, resolution, device mode and timing method. Cross-dataset comparisons use the same positive class meanings and the same original split audit. For a direct cross-source command, add `--exclude-source` with the checkpoint's training release to filter overlapping target groups.
 
 ## 6. Run the application
 
 ```sh
-python -m streamlit run application/app.py
+python main.py
 ```
 
 Submit route-tagged images and video, compare up to two checkpoints on uploaded images, then use the persistent review queue to record a human disposition. Each inspection can export annotated media, observations CSV, and provenance and review JSON together. The CLI shares the same storage and processing code.
@@ -129,7 +129,7 @@ python -m inspection.cli run survey/ --route Route-17 --checkpoint runs/rdd2022-
 python -m inspection.cli queue --status pending
 ```
 
-Set `ITS26_RESULTS` to select the checkpoint and report directory and `ITS26_INSPECTIONS` to select the private SQLite and artifact store. The app reads `results/runs/*/weights/best.pt`, `results/weights/*.pt`, and the experiment reports. Video export supports frame sampling and produces a silent H.264 MP4. [Setup, batch exports, and review workflow](docs/INSPECTION_WORKFLOW.md).
+Set `ITS26_RESULTS` to select the checkpoint and report directory and `ITS26_INSPECTIONS` to select the private SQLite and artifact store. The Checkpoints tab fingerprints locally available weights and sets a default. Video export supports frame sampling and produces a silent H.264 MP4. [Setup, batch exports, and review workflow](docs/INSPECTION_WORKFLOW.md).
 
 ## 7. Verification
 
@@ -153,10 +153,10 @@ Windows CPU checks exercise image and video inspection, malformed-input isolatio
 
 ## Architecture and results gallery
 
-**57 original figures** including 43 drawn from training or evaluated checkpoints. The experiments use small, provisional subsets. Captions distinguish measured training and inference from architecture diagrams and label audits.
+**71 original figures** including 51 drawn from training or evaluated checkpoints. The experiments use small, provisional subsets. Captions distinguish measured training and inference from architecture diagrams and label audits.
 
 <details open>
-<summary><strong>Architecture (7 figures)</strong></summary>
+<summary><strong>Architecture (13 figures)</strong></summary>
 
 **Figure 1. Baseline architecture**
 
@@ -199,6 +199,42 @@ Width-matched configurations retain the baseline classification-tower width whil
 ![Learned fusion contributions](results/gallery/07-trained-fusion-weights.png)
 
 Normalized scalar shares recovered from the trained Czech proposed weights. These weights do not measure feature importance.
+
+**Figure 58. Yolov8S architecture**
+
+![Yolov8S architecture](results/gallery/58-yolov8s-layer-graph.png)
+
+Layer indices, skip connections and the Detect inputs come from the actual model configuration.
+
+**Figure 59. GAM channel and spatial attention**
+
+![GAM channel and spatial attention](results/gallery/59-gam-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 60. EMA attention cross-spatial weighting**
+
+![EMA attention cross-spatial weighting](results/gallery/60-ema-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 61. C2f bottleneck reconstruction**
+
+![C2f bottleneck reconstruction](results/gallery/61-scconv-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 62. GSConv and Slim-Neck**
+
+![GSConv and Slim-Neck](results/gallery/62-gsconv-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 63. Optional feature experiments**
+
+![Optional feature experiments](results/gallery/63-optional-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
 
 </details>
 
@@ -524,6 +560,59 @@ Standard Grad-CAM uses gradients of the highest pre-NMS score for the labeled cl
 ![Fresh 320 px aerial overlay comparison](results/gallery/57-width-controlled-320-overlays.png)
 
 The same label-rich held-out tiles are shown across all three freshly trained architectures. Each panel draws up to five actual candidates. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</details>
+
+<details>
+<summary><strong>Updated research protocol (8 figures)</strong></summary>
+
+**Figure 64. Updated protocol held-out ablation**
+
+![Updated protocol held-out ablation](results/gallery/64-updated-ablation-test.png)
+
+The balanced baseline uses a distinct training view. Every row has the same audited Czech test list.
+
+**Figure 65. Three-seed means and sample deviations**
+
+![Three-seed means and sample deviations](results/gallery/65-updated-three-seed-ap.png)
+
+Dots show seeds 42, 43 and 44. Labels show mean ± sample standard deviation on the same held-out pilot.
+
+**Figure 66. Measured iterations, updates and class-aware sampling**
+
+![Measured iterations, updates and class-aware sampling](results/gallery/66-updated-optimizer-steps.png)
+
+Mini-batches come from trainer callbacks. A PyTorch optimizer post-hook counts real optimizer steps. The balanced run includes repeated training-list entries.
+
+**Figure 67. Measured footprint and estimated FLOPs**
+
+![Measured footprint and estimated FLOPs](results/gallery/67-updated-compute-footprint.png)
+
+The checkpoint bytes and parameter counts are measured. THOP covers supported operators and can omit custom tensor math.
+
+**Figure 68. Measured train and validation objective losses**
+
+![Measured train and validation objective losses](results/gallery/68-updated-objective-losses.png)
+
+One-epoch box, classification and distribution focal losses under the unchanged standard YOLOv8 objective.
+
+**Figure 69. Updated CPU timing and throughput**
+
+![Updated CPU timing and throughput](results/gallery/69-updated-cpu-inference.png)
+
+Batch-one timing includes image decoding, prediction and post-processing. This small run provides no accelerator benchmark.
+
+**Figure 70. Per-class AP and test support**
+
+![Per-class AP and test support](results/gallery/70-updated-per-class-ap.png)
+
+Absent classes have undefined AP. The values for D00 and D20 are measured on four and three labeled boxes respectively.
+
+**Figure 71. Held-out evaluation runtime breakdown**
+
+![Held-out evaluation runtime breakdown](results/gallery/71-updated-profile-breakdown.png)
+
+Ultralytics measured each stage on the 11-image test list. The separate batch-one benchmark includes file decoding.
 
 </details>
 

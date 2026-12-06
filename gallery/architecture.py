@@ -6,7 +6,7 @@ from ultralytics import YOLO
 import yaml
 
 from gallery.style import AMBER, BLUE, TEAL, VIOLET, figure
-from models.network import CONFIGS, VARIANTS, RoadModel, WeightedConcat
+from models.network import CONFIGS, GALLERY_VARIANTS as VARIANTS, RoadModel, WeightedConcat
 
 GROUP = "Architecture"
 

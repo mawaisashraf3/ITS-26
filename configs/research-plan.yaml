@@ -1,0 +1,49 @@
+common:
+  settings: configs/training.yaml
+  epochs: 100
+  imgsz: 640
+  batch: 8
+  train: rdd2022
+  targets: [rdd2022]
+  seeds: [42]
+groups:
+  core:
+    baseline-n: {variant: baseline, seeds: [42, 43, 44]}
+    baseline-s: {variant: yolov8s}
+    p2-isolation: {variant: p2-matched}
+    attention-isolation: {variant: attention}
+    scconv-isolation: {variant: scconv}
+    fusion-isolation: {variant: fusion}
+    balance-isolation: {variant: baseline, train: rdd2022-balanced}
+    integrated: {variant: proposed-matched, seeds: [42, 43, 44]}
+  candidates:
+    gam: {variant: gam}
+    ema: {variant: ema}
+    gsconv: {variant: gsconv}
+    slim-neck: {variant: slim-neck}
+    star: {variant: som}
+    multidimensional-fusion: {variant: maf}
+    haar: {variant: wavelet}
+  loss:
+    control: {variant: baseline, loss: standard}
+    mpdiou: {variant: baseline, loss: mpdiou}
+    focal: {variant: baseline, loss: focal}
+    weighted: {variant: baseline, loss: class-weighted}
+  resolution:
+    baseline-640: {variant: baseline, imgsz: 640}
+    baseline-960: {variant: baseline, imgsz: 960}
+    baseline-1024: {variant: baseline, imgsz: 1024}
+    proposed-640: {variant: proposed-matched, imgsz: 640}
+    proposed-960: {variant: proposed-matched, imgsz: 960}
+    proposed-1024: {variant: proposed-matched, imgsz: 1024}
+  extended:
+    baseline-150: {variant: baseline, epochs: 150, seeds: [42, 43, 44]}
+    proposed-150: {variant: proposed-matched, epochs: 150, seeds: [42, 43, 44]}
+    baseline-200: {variant: baseline, epochs: 200, seeds: [42, 43, 44]}
+    proposed-200: {variant: proposed-matched, epochs: 200, seeds: [42, 43, 44]}
+  transfer:
+    czech-to-india: {variant: baseline, train: rdd2022-czech, targets: [rdd2022-india]}
+    india-to-czech: {variant: baseline, train: rdd2022-india, targets: [rdd2022-czech]}
+    aerial-to-street: {variant: proposed-matched, train: uav-pdd2023, targets: [rdd2022]}
+    street-to-aerial: {variant: proposed-matched, targets: [uav-pdd2023]}
+    pooled-heldout: {variant: proposed-matched, train: pooled, targets: [rdd2022, uav-pdd2023]}

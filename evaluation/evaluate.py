@@ -18,8 +18,10 @@ from ultralytics.data.utils import img2label_paths
 from ultralytics.utils.checks import check_imgsz
 import yaml
 
-from data.schema import CLASSES
+from data.schema import CLASSES, source_membership
 from data.verify_prepared import verify_split
+from evaluation.area_ap import predict_cases, small_ap as calculate_small_ap
+from ultralytics.utils.torch_utils import get_flops
 from models.network import RoadModel  # Checkpoints refer to this importable class.
 
 
@@ -28,7 +30,7 @@ class NoIndependentSamples(ValueError):
 
 
 def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="test",
-             benchmark_frames=30, exclude_source=None):
+             benchmark_frames=30, exclude_source=None, small_ap=False):
     weights, data, output = (Path(path).resolve() for path in (weights, data, output))
     if output.exists():
         raise FileExistsError(output)
@@ -41,6 +43,11 @@ def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="
     run = weights.parent.parent
     provenance_file = run / "provenance.json"
     provenance = json.loads(provenance_file.read_text(encoding="utf-8")) if provenance_file.exists() else {}
+    initialization = None
+    runtime = run / "training_runtime.jsonl"
+    if runtime.is_file():
+        status = json.loads(runtime.read_text(encoding="utf-8").splitlines()[0])
+        initialization = (status.get("initialization") or {}).get("sha256")
     audit = data.parent / "audit.json"
     audit_hash = hashlib.sha256(audit.read_bytes()).hexdigest() if audit.exists() else None
     same_audit = audit_hash is not None and provenance.get("inputs_sha256", {}).get("audit.json") == audit_hash
@@ -55,7 +62,7 @@ def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="
     if exclude_source:
         if not same_audit:
             raise ValueError("Transfer filtering requires the same audited source inventory used for fitting")
-        source_groups = {row["group"] for row in rows if row["source"] == exclude_source}
+        source_groups = {row["group"] for row in rows if source_membership(row["source"], exclude_source)}
         if not source_groups:
             raise ValueError(f"{exclude_source} is absent from {audit}")
         if provenance["dataset"].removesuffix("-balanced") != exclude_source:
@@ -100,6 +107,9 @@ def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="
             model.predict(str(sample), imgsz=imgsz, device=device, conf=.25, iou=.7, verbose=False)
             times.append(1000 * (time.perf_counter() - tick))
     latency = float(np.mean(times)) if times else None
+    actual_size = int(check_imgsz(imgsz, stride=int(model.model.stride.max()), max_dim=1))
+    estimate = get_flops(model.model, imgsz=actual_size)
+    small = calculate_small_ap(predict_cases(model, samples, device=device, imgsz=actual_size)) if small_ap else None
     report = {
         "variant": provenance.get("variant", "unknown"), "training_dataset": provenance.get("dataset", "unknown"),
         "evaluation_dataset": data.stem, "split": split, "images": len(samples),
@@ -113,7 +123,14 @@ def evaluate(weights, data, output, *, device="cpu", imgsz=640, batch=8, split="
         "training_batch": provenance.get("training_batch"),
         "torch": torch.__version__,
         "device": device_label, "device_arg": device, "batch": batch,
-        "imgsz": int(check_imgsz(imgsz, stride=int(model.model.stride.max()), max_dim=1)),
+        "imgsz": actual_size,
+        "gflops": float(estimate) if estimate else None,
+        "gflops_note": "THOP estimate for supported operators; custom tensor operations may be uncounted",
+        "small_object_ap": small, "ap_small": small["ap50_95"] if small else None,
+        "initialization_sha256": initialization,
+        "loss_variant": provenance.get("loss_variant", "standard"),
+        "precision_mode": provenance.get("precision", "unknown"),
+        "initial_weights": provenance.get("initial_weights"),
         "precision": float(box.mp), "recall": float(box.mr),
         "f1_macro": float(np.mean(box.f1)) if len(box.f1) else 0.0,
         "map50": float(box.map50), "map50_95": float(box.map), "per_class": aps,
@@ -147,6 +164,7 @@ def main():
     parser.add_argument("--split", choices=("val", "test"), default="test")
     parser.add_argument("--benchmark-frames", type=int, default=30)
     parser.add_argument("--exclude-source")
+    parser.add_argument("--small-ap", action="store_true")
     print(json.dumps(evaluate(**vars(parser.parse_args())), indent=2))
 
 

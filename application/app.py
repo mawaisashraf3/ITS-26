@@ -2,11 +2,13 @@
 import os
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 
 from application.dashboard_view import show_dashboard
 from application.diagnostic_view import show_diagnostics
 from application.inspection_view import show_inspection
+from application.model_admin import show_models
 from application.research_view import show_research
 from application.review_view import show_review
 from evaluation.compare import load_reports
@@ -25,7 +27,15 @@ reports = load_reports(report_root)
 if reports.empty:
     report_root = RESULTS / "pilot"
     reports = load_reports(report_root)
-dashboard, detection, review, research = st.tabs(["Dashboard", "New inspection", "Review queue", "Experiment results"])
+updates = load_reports(RESULTS / "research-update" / "reports")
+if not updates.empty:
+    reports = pd.concat((reports.assign(report=reports["report"].map(
+        lambda path: str(report_root.relative_to(RESULTS) / path))) if not reports.empty else reports,
+        updates.assign(report=updates["report"].map(lambda path: str(Path("research-update/reports") / path)))),
+        ignore_index=True)
+    report_root = RESULTS
+dashboard, detection, review, research, models = st.tabs(
+    ["Dashboard", "New inspection", "Review queue", "Experiment results", "Checkpoints"])
 with dashboard:
     show_dashboard(checkpoints, reports, RESULTS)
 with detection:
@@ -36,3 +46,6 @@ with review:
 with research:
     show_research(reports, report_root)
     show_diagnostics(RESULTS / "diagnostics")
+
+with models:
+    show_models(db, RESULTS, checkpoints, reports)

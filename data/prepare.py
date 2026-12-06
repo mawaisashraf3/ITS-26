@@ -7,14 +7,15 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from xml.etree.ElementTree import ParseError
 import shutil
-import tempfile
+from contextlib import contextmanager
+from uuid import uuid4
 
 from defusedxml import DefusedXmlException
 from defusedxml.ElementTree import parse
 import yaml
 
 from data.audit import Groups, find_overlaps, fingerprint
-from data.schema import CLASSES, MAPPINGS
+from data.schema import CLASSES, mapping_for, source_membership, valid_source
 
 
 def voc_labels(xml, size, mapping):
@@ -62,7 +63,7 @@ def inventory(sources, captures, limit):
             rel = image.relative_to(folder).as_posix()
             try:
                 size, digest, bits = fingerprint(image)
-                labels, ignored = voc_labels(xml, size, MAPPINGS[source])
+                labels, ignored = voc_labels(xml, size, mapping_for(source))
             except (ValueError, TypeError, OSError, ParseError, DefusedXmlException) as exc:
                 errors.append({"source": source, "image": rel, "error": str(exc)})
                 continue
@@ -77,7 +78,7 @@ def inventory(sources, captures, limit):
     return records, unmatched, errors
 
 
-def allocate(records, groups, seed):
+def allocate(records, groups, seed, fractions=(.7, .15, .15)):
     splits = {}
     for index, record in enumerate(records):
         root = groups.root(index)
@@ -85,7 +86,7 @@ def allocate(records, groups, seed):
             item = records[root]
             key = f"{seed}:{item['source']}:{item['image']}".encode()
             fraction = int(hashlib.sha256(key).hexdigest()[:12], 16) / 16**12
-            splits[root] = "train" if fraction < .7 else "val" if fraction < .85 else "test"
+            splits[root] = "train" if fraction < fractions[0] else "val" if fraction < sum(fractions[:2]) else "test"
         record["group"] = root
         record["split"] = splits[root]
 
@@ -145,14 +146,27 @@ def materialize(output, records, sources, name, selected, balance):
     (output / f"{name}.yaml").write_text(yaml.safe_dump(config), encoding="utf-8")
 
 
+@contextmanager
+def staged(parent):
+    stage = parent / (".prepared-" + uuid4().hex)
+    stage.mkdir()
+    try:
+        yield stage
+    finally:
+        if stage.exists() and stage.resolve().parent == parent:
+            shutil.rmtree(stage)
+
+
 def prepare(sources, output, *, captures=None, seed=26, radius=4, limit=None,
-            allow_provisional=False, balance=1, skip_invalid=False):
+            allow_provisional=False, balance=1, skip_invalid=False, fractions=(.7, .15, .15)):
     output = output.resolve()
     sources = {key: value.resolve(strict=True) for key, value in sorted(sources.items())}
     if output.exists():
         raise FileExistsError(output)
     if any(output.is_relative_to(path) or path.is_relative_to(output) for path in sources.values()):
         raise ValueError("Source and destination directory trees must be disjoint")
+    if len(fractions) != 3 or any(part <= 0 for part in fractions) or abs(sum(fractions) - 1) > 1e-8:
+        raise ValueError("Split fractions must be positive and sum to one.")
     records, unmatched, errors = inventory(sources, captures or {}, limit)
     if errors and not skip_invalid:
         raise ValueError(f"{len(errors)} invalid annotations. First issue: {errors[0]}")
@@ -160,7 +174,7 @@ def prepare(sources, output, *, captures=None, seed=26, radius=4, limit=None,
         raise ValueError("Supply verified capture groups for every image or opt into provisional splits")
     groups = Groups(len(records))
     edges = find_overlaps(records, radius, groups)
-    allocate(records, groups, seed)
+    allocate(records, groups, seed, fractions)
     by_digest = defaultdict(list)
     for record in records:
         by_digest[record["sha256_rgb"]].append(record)
@@ -169,13 +183,16 @@ def prepare(sources, output, *, captures=None, seed=26, radius=4, limit=None,
         for item in duplicates:
             item["excluded"] = "conflicting_exact_labels" if conflict else ""
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
-        stage = Path(temp) / "prepared"
+    with staged(output.parent) as stage:
         for split in ("train", "val", "test"):
             for kind in ("images", "labels"):
                 (stage / kind / split).mkdir(parents=True)
-        for name in sources:
-            ids = [i for i, record in enumerate(records) if record["source"] == name]
+        views = set(sources)
+        for release in ("rdd2022", "rdd2020"):
+            if any(name.startswith(release + "-") for name in sources):
+                views.add(release)
+        for name in sorted(views):
+            ids = [i for i, record in enumerate(records) if source_membership(record["source"], name)]
             materialize(stage, records, sources, name, ids, 1)
             if balance > 1:
                 materialize(stage, records, sources, f"{name}-balanced", ids, balance)
@@ -187,12 +204,14 @@ def prepare(sources, output, *, captures=None, seed=26, radius=4, limit=None,
         with (stage / "audit.json").open("w", encoding="utf-8") as file:
             json.dump(dict(seed=seed, radius=radius, limit_per_source=limit,
                            provisional=allow_provisional, unmatched_images=dict(unmatched),
-                           errors=errors, overlap_edges=edges, records=records), file, indent=2)
+                           errors=errors, overlap_edges=edges, records=records,
+                           **({} if tuple(fractions) == (.7, .15, .15) else {"split_fractions": fractions})), file, indent=2)
         stage.rename(output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split-fractions", type=float, nargs=3, default=(.7, .15, .15))
     parser.add_argument("--source", action="append", required=True, metavar="DATASET=FOLDER")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--capture-csv", type=Path)
@@ -206,7 +225,7 @@ def main():
     sources = {}
     for item in args.source:
         name, sep, folder = item.partition("=")
-        if not sep or name not in MAPPINGS or name in sources:
+        if not sep or not valid_source(name) or name in sources:
             parser.error(f"Invalid or repeated source: {item}")
         sources[name] = Path(folder)
     captures = {}
@@ -215,7 +234,7 @@ def main():
             captures = {(row["source"], row["image"]): row["group"] for row in csv.DictReader(file)}
     prepare(sources, args.output, captures=captures, seed=args.seed, radius=args.radius,
             limit=args.limit, allow_provisional=args.allow_provisional,
-            balance=args.balance, skip_invalid=args.skip_invalid)
+            balance=args.balance, skip_invalid=args.skip_invalid, fractions=args.split_fractions)
 
 
 if __name__ == "__main__":

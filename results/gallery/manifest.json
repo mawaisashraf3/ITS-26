@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
-  "total": 57,
-  "model_results": 43,
+  "total": 71,
+  "model_results": 51,
   "groups": {
-    "Architecture": 7,
+    "Architecture": 13,
     "Training and validation": 16,
     "Ablations and comparisons": 9,
     "Dataset and split audit": 6,
     "Confidence and localization diagnostics": 10,
-    "Held-out images and activations": 9
+    "Held-out images and activations": 9,
+    "Updated research protocol": 8
   },
   "figures": [
     {
@@ -780,6 +781,209 @@
       ],
       "sha256": "0a01fa73ac4fc845c90c6246f0a4535919a2c7c446d5f3185535d039e46c8b6f",
       "imagery": "uav-pdd2023",
+      "model_result": true
+    },
+    {
+      "file": "58-yolov8s-layer-graph.png",
+      "group": "Architecture",
+      "title": "Yolov8S architecture",
+      "caption": "Layer indices, skip connections and the Detect inputs come from the actual model configuration.",
+      "evidence": [
+        "configs/models/yolov8s.yaml"
+      ],
+      "sha256": "d14ffa6f1a89b09db58bcb6d43570959d3e7b3fb3c32f776c1b9728eab1a5c1c",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "59-gam-independent-operator.png",
+      "group": "Architecture",
+      "title": "GAM channel and spatial attention",
+      "caption": "Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.",
+      "evidence": [
+        "models/attention.py"
+      ],
+      "sha256": "17f92e4e7f86c44677813bd85a1e6a3b949ab752edcc5c6a212f85ce25e55ae0",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "60-ema-independent-operator.png",
+      "group": "Architecture",
+      "title": "EMA attention cross-spatial weighting",
+      "caption": "Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.",
+      "evidence": [
+        "models/attention.py"
+      ],
+      "sha256": "605c18a56e8753bb09005d77d0cf79055675408adde70da4a6875e6831c76af0",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "61-scconv-independent-operator.png",
+      "group": "Architecture",
+      "title": "C2f bottleneck reconstruction",
+      "caption": "Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.",
+      "evidence": [
+        "models/reconstruction.py"
+      ],
+      "sha256": "46443a6246664f4a5098320eee5dcc1eed47ba4b2786588c18ed1731f100e6e4",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "62-gsconv-independent-operator.png",
+      "group": "Architecture",
+      "title": "GSConv and Slim-Neck",
+      "caption": "Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.",
+      "evidence": [
+        "models/slim_neck.py"
+      ],
+      "sha256": "ff86f87d414a2b19bac004fce61c8f86ca540627fbe7b0e945e2aa715d501323",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "63-optional-independent-operator.png",
+      "group": "Architecture",
+      "title": "Optional feature experiments",
+      "caption": "Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.",
+      "evidence": [
+        "models/optional.py"
+      ],
+      "sha256": "4e7acd3425ddabe6910ef36c9817b46c5796d09ef94e7caacf378f6054ac5993",
+      "imagery": null,
+      "model_result": false
+    },
+    {
+      "file": "64-updated-ablation-test.png",
+      "group": "Updated research protocol",
+      "title": "Updated protocol held-out ablation",
+      "caption": "The balanced baseline uses a distinct training view. Every row has the same audited Czech test list.",
+      "evidence": [
+        "results/research-update/reports/rdd2022-baseline-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-yolov8s-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-p2-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-attention-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-scconv-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-fusion-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-proposed-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-balanced-baseline-s42-to-rdd2022/metrics.json"
+      ],
+      "sha256": "16b2e812b754941e7190bd450bdfce348bebe50e8ead3e23facbea0833f75d85",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "65-updated-three-seed-ap.png",
+      "group": "Updated research protocol",
+      "title": "Three-seed means and sample deviations",
+      "caption": "Dots show seeds 42, 43 and 44. Labels show mean ± sample standard deviation on the same held-out pilot.",
+      "evidence": [
+        "results/research-update/seed-summary.json"
+      ],
+      "sha256": "73d705656b7836700eab3d2102c4210149543db8429b55778bde295bdde27bda",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "66-updated-optimizer-steps.png",
+      "group": "Updated research protocol",
+      "title": "Measured iterations, updates and class-aware sampling",
+      "caption": "Mini-batches come from trainer callbacks. A PyTorch optimizer post-hook counts real optimizer steps. The balanced run includes repeated training-list entries.",
+      "evidence": [
+        "results/research-update/receipts.json"
+      ],
+      "sha256": "a2dce926ce3a2c40fea805df86b96133091da7c54cc48d2efc052d9598deb0b1",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "67-updated-compute-footprint.png",
+      "group": "Updated research protocol",
+      "title": "Measured footprint and estimated FLOPs",
+      "caption": "The checkpoint bytes and parameter counts are measured. THOP covers supported operators and can omit custom tensor math.",
+      "evidence": [
+        "results/research-update/reports/rdd2022-baseline-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-yolov8s-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-p2-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-attention-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-scconv-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-fusion-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-proposed-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-balanced-baseline-s42-to-rdd2022/metrics.json"
+      ],
+      "sha256": "e4349c257dd7326811af81822c3ee2d80beafb1dc0d29f3074cb97596b17e007",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "68-updated-objective-losses.png",
+      "group": "Updated research protocol",
+      "title": "Measured train and validation objective losses",
+      "caption": "One-epoch box, classification and distribution focal losses under the unchanged standard YOLOv8 objective.",
+      "evidence": [
+        "results/research-update/receipts.json"
+      ],
+      "sha256": "5621e6d6b3ecb8da23976349f6d6a32082d5f92e71935dac7f8c77e986b28e4b",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "69-updated-cpu-inference.png",
+      "group": "Updated research protocol",
+      "title": "Updated CPU timing and throughput",
+      "caption": "Batch-one timing includes image decoding, prediction and post-processing. This small run provides no accelerator benchmark.",
+      "evidence": [
+        "results/research-update/reports/rdd2022-baseline-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-yolov8s-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-p2-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-attention-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-scconv-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-fusion-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-proposed-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-balanced-baseline-s42-to-rdd2022/metrics.json"
+      ],
+      "sha256": "d0e6c26ff9c13c7addded6855a3bf1ff897eb5981e2d870ad14884eafb6d3847",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "70-updated-per-class-ap.png",
+      "group": "Updated research protocol",
+      "title": "Per-class AP and test support",
+      "caption": "Absent classes have undefined AP. The values for D00 and D20 are measured on four and three labeled boxes respectively.",
+      "evidence": [
+        "results/research-update/reports/rdd2022-baseline-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-yolov8s-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-p2-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-attention-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-scconv-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-fusion-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-proposed-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-balanced-baseline-s42-to-rdd2022/metrics.json"
+      ],
+      "sha256": "b1c884493a9d2595b5b87bbdb709d016264af24e0e01403c36dfec8128d9e42f",
+      "imagery": null,
+      "model_result": true
+    },
+    {
+      "file": "71-updated-profile-breakdown.png",
+      "group": "Updated research protocol",
+      "title": "Held-out evaluation runtime breakdown",
+      "caption": "Ultralytics measured each stage on the 11-image test list. The separate batch-one benchmark includes file decoding.",
+      "evidence": [
+        "results/research-update/reports/rdd2022-baseline-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-yolov8s-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-p2-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-attention-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-scconv-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-fusion-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-proposed-matched-s42-to-rdd2022/metrics.json",
+        "results/research-update/reports/rdd2022-balanced-baseline-s42-to-rdd2022/metrics.json"
+      ],
+      "sha256": "62d3ba92db03856dcbf601d7317f8b61b73b02bbca3526f961047f1d2c617758",
+      "imagery": null,
       "model_result": true
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "variant": "baseline",
+  "dataset": "rdd2022-czech",
+  "seed": 42,
+  "loss_variant": "standard",
+  "precision": "fp32",
+  "initial_weights": null,
+  "inputs_sha256": {
+    "rdd2022-czech.yaml": "f2a30c5f3ff47550a66c47fb0ccd73b7acc0409e71797634a4e4119e226fd9c3",
+    "research-cpu.yaml": "5e8e853ecf364523a5cb7e3246cbe1d8327d0df712311ea70f18dc3ac30b2cfb",
+    "baseline.yaml": "e22bd01d9d25fbf308302f7efcd8201ed390863f94c9b76bbf32641fb1e45cad",
+    "audit.json": "735e9a49c5a7b6a90dc41a6f404ede1333a7c3af045e710a9c3364e8dd88602e"
+  },
+  "epochs": 1,
+  "training_imgsz": 160,
+  "training_batch": 4,
+  "optimizer": "SGD",
+  "training_settings_sha256": "5e8e853ecf364523a5cb7e3246cbe1d8327d0df712311ea70f18dc3ac30b2cfb",
+  "torch": "2.5.1+cpu",
+  "ultralytics": "8.3.70",
+  "cuda": null,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "split_protocol": "provisional"
+}

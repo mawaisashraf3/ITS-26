@@ -1,0 +1,81 @@
+{
+  "variant": "baseline",
+  "training_dataset": "rdd2022",
+  "evaluation_dataset": "rdd2022",
+  "split": "test",
+  "images": 11,
+  "transfer_excluded_source": null,
+  "transfer_removed_images": 0,
+  "shared_train_eval_audit": true,
+  "split_protocol": "provisional",
+  "audit_sha256": "e5966d327d4da2373b05a51a21598c7bdc39bcc5610fb8e69e18998bd42343a9",
+  "weights_sha256": "ed38331222e81c08b877a83089ddaf61cdaaf77ba9b378458aa7c2304ef0563b",
+  "seed": 44,
+  "epochs": 1,
+  "training_settings_sha256": "5e8e853ecf364523a5cb7e3246cbe1d8327d0df712311ea70f18dc3ac30b2cfb",
+  "training_imgsz": 160,
+  "training_batch": 4,
+  "torch": "2.5.1+cpu",
+  "device": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+  "device_arg": "cpu",
+  "batch": 4,
+  "imgsz": 160,
+  "gflops": 0.5053728000000001,
+  "gflops_note": "THOP estimate for supported operators; custom tensor operations may be uncounted",
+  "small_object_ap": {
+    "ap50_95": null,
+    "box_area_upper_exclusive_px2": 1024,
+    "image_space": "original",
+    "candidate_limit_per_image_class": 100,
+    "recall_points": 101,
+    "support_by_class": {
+      "longitudinal_crack": 0,
+      "transverse_crack": 0,
+      "alligator_crack": 0,
+      "pothole": 0
+    },
+    "per_class": {
+      "longitudinal_crack": null,
+      "transverse_crack": null,
+      "alligator_crack": null,
+      "pothole": null
+    }
+  },
+  "loss_variant": "standard",
+  "precision_mode": "fp32",
+  "initial_weights": null,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_macro": 0.0,
+  "map50": 0.0,
+  "map50_95": 0.0,
+  "per_class": {
+    "longitudinal_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "transverse_crack": null,
+    "alligator_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "pothole": null
+  },
+  "class_support": {
+    "longitudinal_crack": 4,
+    "transverse_crack": 0,
+    "alligator_crack": 3,
+    "pothole": 0
+  },
+  "parameters": 3006428,
+  "checkpoint_bytes": 6192675,
+  "validation_ms_per_image": {
+    "preprocess": 0.3636533563787287,
+    "inference": 39.27046602422541,
+    "loss": 0.0,
+    "postprocess": 0.8176673542369496
+  },
+  "end_to_end_mean_ms": 66.88586000018404,
+  "end_to_end_fps": 14.950843122855092,
+  "benchmark_frames": 5
+}

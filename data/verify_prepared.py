@@ -7,6 +7,7 @@ import re
 import yaml
 
 from data.audit import fingerprint
+from data.schema import source_membership
 
 SPLITS = ("train", "val", "test")
 STEM = re.compile(r"(?P<index>[0-9]{7,})(?:-repeat(?P<repeat>[1-9][0-9]*))?")
@@ -20,7 +21,7 @@ def verify_split(root, rows, view, split, images, *, pixels=False):
     for index, row in enumerate(rows):
         digest = row["sha256_rgb"]
         if (row["split"] == split and not row["excluded"] and digest not in hashes
-                and (view_source == "pooled" or row["source"] == view_source)):
+                and source_membership(row["source"], view_source)):
             expected.add(index)
             hashes.add(digest)
     seen_paths, originals = set(), set()

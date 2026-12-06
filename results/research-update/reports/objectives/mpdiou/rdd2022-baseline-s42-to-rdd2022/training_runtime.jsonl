@@ -1,0 +1,1 @@
+{"training_list_entries": 74, "requested_batch": 4, "iterations_per_epoch": 19, "planned_total_iterations": 19, "loader_batches": 19, "resolved_batch": 4, "nominal_batch": 4, "first_epoch": 1, "device": "cpu", "fp16_amp_enabled": false, "precision_requested": "fp32", "loss_variant": "mpdiou", "classification_weights": null, "initialization": null}

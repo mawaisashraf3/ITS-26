@@ -17,15 +17,17 @@ def show_inspection(db, results, checkpoints):
         st.info("No trained road-damage checkpoints are available. Run training or install a trusted checkpoint.")
         return
     st.caption("Use the review queue to confirm observations before acting. Published pilot checkpoints have zero held-out mAP.")
+    chosen = db.default_checkpoint()
+    default_models = [chosen] if chosen in checkpoints else list(checkpoints[:1])
     with st.form("inspection"):
         route = st.text_input("Route or site identifier", max_chars=160)
         files = st.file_uploader("Inspection media", type=["jpg", "jpeg", "png", "webp", "mp4", "mov", "avi", "mkv"],
                                  accept_multiple_files=True)
-        models = st.multiselect("Checkpoints", checkpoints, default=list(checkpoints[:1]), max_selections=2)
+        models = st.multiselect("Checkpoints", checkpoints, default=default_models, max_selections=2)
         a, b, c = st.columns(3)
         confidence = a.slider("Minimum confidence", .001, 1.0, .25, .001)
         iou = b.slider("NMS IoU", .05, 1.0, .7, .05)
-        size = c.selectbox("Inference resolution", [160, 320, 640, 960], index=2)
+        size = c.selectbox("Inference resolution", [160, 320, 640, 960, 1024], index=2)
         device = st.selectbox("Inference device", ["cpu"] + [str(i) for i in range(torch.cuda.device_count())])
         stride = st.number_input("Process every Nth video frame", min_value=1, max_value=30, value=1)
         submitted = st.form_submit_button("Run inspection", type="primary")

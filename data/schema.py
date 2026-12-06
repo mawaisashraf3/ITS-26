@@ -13,3 +13,23 @@ MAPPINGS = {
         "PH": 3, "POTHOLE": 3,
     },
 }
+
+
+COUNTRY_DOMAINS = ("czech", "india", "japan", "norway", "united-states", "china")
+
+
+def valid_source(name):
+    return name in MAPPINGS or any(name == f"{dataset}-{country}"
+                                   for dataset in ("rdd2022", "rdd2020") for country in COUNTRY_DOMAINS)
+
+
+def mapping_for(name):
+    if not valid_source(name):
+        raise ValueError(f"Unknown detection source: {name}")
+    return MAPPINGS.get(name, RDD)
+
+
+def source_membership(source, view):
+    view = view.removesuffix("-balanced")
+    return (source == view or view == "pooled" or
+            (view in {"rdd2022", "rdd2020"} and source.startswith(view + "-")))

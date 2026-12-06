@@ -1,0 +1,554 @@
+{
+  "rdd2022-attention-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 55.9984,
+      "train/box_loss": 1.00271,
+      "train/cls_loss": 2.04456,
+      "train/dfl_loss": 0.62379,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.12839,
+      "val/cls_loss": 2.41909,
+      "val/dfl_loss": 0.07383,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-balanced-baseline-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 82,
+      "requested_batch": 4,
+      "iterations_per_epoch": 21,
+      "planned_total_iterations": 21,
+      "loader_batches": 21,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 21,
+      "actual_optimizer_updates": 21,
+      "accumulation_histogram": {
+        "1": 21
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 26.0313,
+      "train/box_loss": 1.12256,
+      "train/cls_loss": 2.07863,
+      "train/dfl_loss": 0.68684,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.12715,
+      "val/cls_loss": 2.26529,
+      "val/dfl_loss": 0.07309,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-baseline-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 15.2258,
+      "train/box_loss": 0.97616,
+      "train/cls_loss": 2.03756,
+      "train/dfl_loss": 0.6165,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.12203,
+      "val/cls_loss": 2.41156,
+      "val/dfl_loss": 0.07043,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-baseline-s43-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 11.6373,
+      "train/box_loss": 1.0537,
+      "train/cls_loss": 2.14904,
+      "train/dfl_loss": 0.6469,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.1406,
+      "val/cls_loss": 2.67116,
+      "val/dfl_loss": 0.08048,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-baseline-s44-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 13.4112,
+      "train/box_loss": 0.99525,
+      "train/cls_loss": 2.15671,
+      "train/dfl_loss": 0.61395,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.14537,
+      "val/cls_loss": 2.63369,
+      "val/dfl_loss": 0.08287,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-fusion-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 43.5745,
+      "train/box_loss": 0.94492,
+      "train/cls_loss": 2.02845,
+      "train/dfl_loss": 0.59818,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.12688,
+      "val/cls_loss": 2.42318,
+      "val/dfl_loss": 0.07304,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-p2-matched-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 20.4785,
+      "train/box_loss": 2.6556,
+      "train/cls_loss": 3.90695,
+      "train/dfl_loss": 1.93666,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 3.03734,
+      "val/cls_loss": 5.96659,
+      "val/dfl_loss": 2.01495,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-proposed-matched-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 16.5901,
+      "train/box_loss": 2.49463,
+      "train/cls_loss": 3.85993,
+      "train/dfl_loss": 1.89903,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 3.04159,
+      "val/cls_loss": 5.93302,
+      "val/dfl_loss": 2.02802,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-proposed-matched-s43-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 19.5026,
+      "train/box_loss": 2.51841,
+      "train/cls_loss": 3.95291,
+      "train/dfl_loss": 1.88657,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 3.04225,
+      "val/cls_loss": 5.94268,
+      "val/dfl_loss": 2.0313,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-proposed-matched-s44-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 47.5072,
+      "train/box_loss": 2.52995,
+      "train/cls_loss": 3.90978,
+      "train/dfl_loss": 1.91581,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 3.04306,
+      "val/cls_loss": 5.92278,
+      "val/dfl_loss": 2.02895,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-scconv-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 61.6914,
+      "train/box_loss": 0.96474,
+      "train/cls_loss": 1.93259,
+      "train/dfl_loss": 0.60306,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.12327,
+      "val/cls_loss": 2.23389,
+      "val/dfl_loss": 0.07093,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  },
+  "rdd2022-yolov8s-s42-to-rdd2022": {
+    "runtime": {
+      "training_list_entries": 74,
+      "requested_batch": 4,
+      "iterations_per_epoch": 19,
+      "planned_total_iterations": 19,
+      "loader_batches": 19,
+      "resolved_batch": 4,
+      "nominal_batch": 4,
+      "first_epoch": 1,
+      "device": "cpu",
+      "fp16_amp_enabled": false,
+      "precision_requested": "fp32",
+      "loss_variant": "standard",
+      "classification_weights": null,
+      "initialization": null
+    },
+    "steps": {
+      "epoch": 1,
+      "iterations": 19,
+      "actual_optimizer_updates": 19,
+      "accumulation_histogram": {
+        "1": 19
+      },
+      "nominal_effective_batches": [
+        4
+      ]
+    },
+    "last_epoch": {
+      "epoch": 1.0,
+      "time": 33.533,
+      "train/box_loss": 0.97194,
+      "train/cls_loss": 2.11439,
+      "train/dfl_loss": 0.61153,
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "val/box_loss": 0.13957,
+      "val/cls_loss": 2.66629,
+      "val/dfl_loss": 0.08006,
+      "lr/pg0": 0.01,
+      "lr/pg1": 0.01,
+      "lr/pg2": 0.01
+    }
+  }
+}

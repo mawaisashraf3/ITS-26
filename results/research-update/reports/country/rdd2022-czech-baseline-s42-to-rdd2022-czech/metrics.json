@@ -1,0 +1,89 @@
+{
+  "variant": "baseline",
+  "training_dataset": "rdd2022-czech",
+  "evaluation_dataset": "rdd2022-czech",
+  "split": "test",
+  "images": 15,
+  "transfer_excluded_source": null,
+  "transfer_removed_images": 0,
+  "shared_train_eval_audit": true,
+  "split_protocol": "provisional",
+  "audit_sha256": "735e9a49c5a7b6a90dc41a6f404ede1333a7c3af045e710a9c3364e8dd88602e",
+  "weights_sha256": "a4ca420fbe7ce39652fbe6276beaf3fb425c5b2749dac0df015e846ef9e56ba1",
+  "seed": 42,
+  "epochs": 1,
+  "training_settings_sha256": "5e8e853ecf364523a5cb7e3246cbe1d8327d0df712311ea70f18dc3ac30b2cfb",
+  "training_imgsz": 160,
+  "training_batch": 4,
+  "torch": "2.5.1+cpu",
+  "device": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+  "device_arg": "cpu",
+  "batch": 4,
+  "imgsz": 160,
+  "gflops": 0.5053728000000001,
+  "gflops_note": "THOP estimate for supported operators; custom tensor operations may be uncounted",
+  "small_object_ap": {
+    "ap50_95": 0.0,
+    "box_area_upper_exclusive_px2": 1024,
+    "image_space": "original",
+    "candidate_limit_per_image_class": 100,
+    "recall_points": 101,
+    "support_by_class": {
+      "longitudinal_crack": 0,
+      "transverse_crack": 0,
+      "alligator_crack": 0,
+      "pothole": 1
+    },
+    "per_class": {
+      "longitudinal_crack": null,
+      "transverse_crack": null,
+      "alligator_crack": null,
+      "pothole": 0.0
+    }
+  },
+  "ap_small": 0.0,
+  "initialization_sha256": null,
+  "loss_variant": "standard",
+  "precision_mode": "fp32",
+  "initial_weights": null,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_macro": 0.0,
+  "map50": 0.0,
+  "map50_95": 0.0,
+  "per_class": {
+    "longitudinal_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "transverse_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "alligator_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "pothole": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    }
+  },
+  "class_support": {
+    "longitudinal_crack": 5,
+    "transverse_crack": 3,
+    "alligator_crack": 1,
+    "pothole": 1
+  },
+  "parameters": 3006428,
+  "checkpoint_bytes": 6192739,
+  "validation_ms_per_image": {
+    "preprocess": 2.184899648030599,
+    "inference": 174.31944211324054,
+    "loss": 0.0,
+    "postprocess": 1.1993408203125
+  },
+  "end_to_end_mean_ms": 378.0282799991255,
+  "end_to_end_fps": 2.6453047375246985,
+  "benchmark_frames": 5
+}

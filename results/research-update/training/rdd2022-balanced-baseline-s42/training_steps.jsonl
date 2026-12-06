@@ -1,0 +1,1 @@
+{"epoch": 1, "iterations": 21, "actual_optimizer_updates": 21, "accumulation_histogram": {"1": 21}, "nominal_effective_batches": [4]}

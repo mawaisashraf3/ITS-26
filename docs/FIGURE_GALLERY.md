@@ -12,6 +12,7 @@ The repository [main page](../README.md#architecture-and-results-gallery) embeds
 | Dataset and split audit | Audited memberships, ground-truth size and class support, backgrounds, and training-list exposures. |
 | Confidence and localization | Actual checkpoint replays down to confidence 0.0001, with IoU and confidence threshold sweeps, fixed-match PR, and a background-aware confusion matrix. This diagnostic replay uses the default 300 output candidates per image. |
 | Held-out images and activations | Actual labels and predictions on selected test images, cropped matches, an IoU example, and standard Grad-CAM. Each source image and checkpoint is identified in the manifest. |
+| Updated research protocol | Czech CPU ablations, three independent seeds per baseline and integrated candidate, optimizer step counts, per-class AP with class support, and timing breakdowns. [Receipts and reproduction](RESEARCH_PROTOCOL.md#reproduce-the-updated-cpu-figures). |
 
 The fresh ablation uses one seed, six CPU epochs from scratch, and the same provisional UAV-PDD2023 split. Its matched P2 and proposed variants retain baseline P3–P5 classification-tower widths. All three fresh models measured zero held-out mAP on 15 aerial tiles. [Measured ablation table](../results/gallery-320/README.md). The 160- and 320-pixel runs used different training schedules and are documented as separate protocols. Qualitative panels are selected for explanation. The article figures supplied for visual direction are separate from these exports.
 

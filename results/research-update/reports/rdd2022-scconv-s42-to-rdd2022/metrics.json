@@ -1,0 +1,83 @@
+{
+  "variant": "scconv",
+  "training_dataset": "rdd2022",
+  "evaluation_dataset": "rdd2022",
+  "split": "test",
+  "images": 11,
+  "transfer_excluded_source": null,
+  "transfer_removed_images": 0,
+  "shared_train_eval_audit": true,
+  "split_protocol": "provisional",
+  "audit_sha256": "e5966d327d4da2373b05a51a21598c7bdc39bcc5610fb8e69e18998bd42343a9",
+  "weights_sha256": "ca90924f45dac3c68fb5cbeba6af27be34c338398aa83987760e92d629889282",
+  "seed": 42,
+  "epochs": 1,
+  "training_settings_sha256": "5e8e853ecf364523a5cb7e3246cbe1d8327d0df712311ea70f18dc3ac30b2cfb",
+  "training_imgsz": 160,
+  "training_batch": 4,
+  "torch": "2.5.1+cpu",
+  "device": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+  "device_arg": "cpu",
+  "batch": 4,
+  "imgsz": 160,
+  "gflops": 0.482128,
+  "gflops_note": "THOP estimate for supported operators; custom tensor operations may be uncounted",
+  "small_object_ap": {
+    "ap50_95": null,
+    "box_area_upper_exclusive_px2": 1024,
+    "image_space": "original",
+    "candidate_limit_per_image_class": 100,
+    "recall_points": 101,
+    "support_by_class": {
+      "longitudinal_crack": 0,
+      "transverse_crack": 0,
+      "alligator_crack": 0,
+      "pothole": 0
+    },
+    "per_class": {
+      "longitudinal_crack": null,
+      "transverse_crack": null,
+      "alligator_crack": null,
+      "pothole": null
+    }
+  },
+  "ap_small": null,
+  "initialization_sha256": null,
+  "loss_variant": "standard",
+  "precision_mode": "fp32",
+  "initial_weights": null,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_macro": 0.0,
+  "map50": 0.0,
+  "map50_95": 0.0,
+  "per_class": {
+    "longitudinal_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "transverse_crack": null,
+    "alligator_crack": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "pothole": null
+  },
+  "class_support": {
+    "longitudinal_crack": 4,
+    "transverse_crack": 0,
+    "alligator_crack": 3,
+    "pothole": 0
+  },
+  "parameters": 2933020,
+  "checkpoint_bytes": 6052559,
+  "validation_ms_per_image": {
+    "preprocess": 1.5081709081476387,
+    "inference": 184.042518789118,
+    "loss": 0.0,
+    "postprocess": 0.7587129419500178
+  },
+  "end_to_end_mean_ms": 76.03758000041125,
+  "end_to_end_fps": 13.151391719654827,
+  "benchmark_frames": 5
+}

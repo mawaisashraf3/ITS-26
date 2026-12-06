@@ -3,10 +3,11 @@ import argparse
 import io
 from pathlib import Path
 import struct
-import tempfile
 from urllib.request import Request, urlopen
 import zipfile
 import zlib
+
+from gallery.staging import staging
 
 URL = "https://ndownloader.figshare.com/files/38030910"
 COUNTRIES = ("China_Drone", "China_MotorBike", "Czech", "India", "Japan", "Norway", "United_States")
@@ -64,8 +65,8 @@ def fetch(country, destination):
         raise ValueError("Invalid nested ZIP member header")
     start = offset + 30 + sum(struct.unpack_from("<HH", header, 26))
     destination.parent.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
-        stage = Path(temp) / destination.name
+    with staging(destination.parent) as directory:
+        stage = directory / destination.name
         crc, count = 0, 0
         with request_range(start, start + entry.file_size - 1) as response, stage.open("wb") as file:
             while chunk := response.read(1024 * 1024):

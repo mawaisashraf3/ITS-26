@@ -33,6 +33,9 @@ class Database:
                 );
                 CREATE INDEX IF NOT EXISTS inspection_queue
                     ON inspections(status, created DESC, id DESC);
+                CREATE TABLE IF NOT EXISTS inspection_preferences (
+                    key TEXT PRIMARY KEY, value TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS reviews (
                     inspection_id TEXT NOT NULL REFERENCES inspections(id),
                     revision INTEGER NOT NULL, created TEXT NOT NULL, reviewer TEXT NOT NULL,
@@ -94,6 +97,16 @@ class Database:
                 raise ReviewConflict("This inspection changed or no longer exists. Reload before saving.")
             conn.execute("INSERT INTO reviews VALUES (?, ?, ?, ?, ?, ?)",
                          (key, revision + 1, now(), reviewer, status, note))
+
+    def default_checkpoint(self):
+        with self.connect() as conn:
+            row = conn.execute("SELECT value FROM inspection_preferences WHERE key='checkpoint'").fetchone()
+            return row["value"] if row else None
+
+    def set_default_checkpoint(self, key):
+        with self.connect() as conn:
+            conn.execute("""INSERT INTO inspection_preferences VALUES ('checkpoint', ?)
+                            ON CONFLICT(key) DO UPDATE SET value=excluded.value""", (key,))
 
     def artifact(self, key, name):
         if not ID.fullmatch(key) or name not in {"annotated.png", "annotated.mp4", "observations.csv"}:

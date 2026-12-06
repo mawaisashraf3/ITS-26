@@ -1,6 +1,6 @@
 ## Architecture and results gallery
 
-**57 original figures** including 43 drawn from training or evaluated checkpoints. The experiments use small, provisional subsets. Captions distinguish measured training and inference from architecture diagrams and label audits.
+**71 original figures** including 51 drawn from training or evaluated checkpoints. The experiments use small, provisional subsets. Captions distinguish measured training and inference from architecture diagrams and label audits.
 
 ### Architecture
 
@@ -45,6 +45,42 @@ Width-matched configurations retain the baseline classification-tower width whil
 ![Learned fusion contributions](07-trained-fusion-weights.png)
 
 Normalized scalar shares recovered from the trained Czech proposed weights. These weights do not measure feature importance.
+
+**Figure 58. Yolov8S architecture**
+
+![Yolov8S architecture](58-yolov8s-layer-graph.png)
+
+Layer indices, skip connections and the Detect inputs come from the actual model configuration.
+
+**Figure 59. GAM channel and spatial attention**
+
+![GAM channel and spatial attention](59-gam-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 60. EMA attention cross-spatial weighting**
+
+![EMA attention cross-spatial weighting](60-ema-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 61. C2f bottleneck reconstruction**
+
+![C2f bottleneck reconstruction](61-scconv-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 62. GSConv and Slim-Neck**
+
+![GSConv and Slim-Neck](62-gsconv-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
+
+**Figure 63. Optional feature experiments**
+
+![Optional feature experiments](63-optional-independent-operator.png)
+
+Source-derived diagram of an independent ITS-26 candidate. Benchmark status is documented separately.
 
 ### Training and validation
 
@@ -355,5 +391,55 @@ Standard Grad-CAM uses gradients of the highest pre-NMS score for the labeled cl
 ![Fresh 320 px aerial overlay comparison](57-width-controlled-320-overlays.png)
 
 The same label-rich held-out tiles are shown across all three freshly trained architectures. Each panel draws up to five actual candidates. [UAV-PDD2023 v4, HaoHui Yan and JunFei Zhang](https://zenodo.org/records/8429208) · resized and annotated · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Updated research protocol
+
+**Figure 64. Updated protocol held-out ablation**
+
+![Updated protocol held-out ablation](64-updated-ablation-test.png)
+
+The balanced baseline uses a distinct training view. Every row has the same audited Czech test list.
+
+**Figure 65. Three-seed means and sample deviations**
+
+![Three-seed means and sample deviations](65-updated-three-seed-ap.png)
+
+Dots show seeds 42, 43 and 44. Labels show mean ± sample standard deviation on the same held-out pilot.
+
+**Figure 66. Measured iterations, updates and class-aware sampling**
+
+![Measured iterations, updates and class-aware sampling](66-updated-optimizer-steps.png)
+
+Mini-batches come from trainer callbacks. A PyTorch optimizer post-hook counts real optimizer steps. The balanced run includes repeated training-list entries.
+
+**Figure 67. Measured footprint and estimated FLOPs**
+
+![Measured footprint and estimated FLOPs](67-updated-compute-footprint.png)
+
+The checkpoint bytes and parameter counts are measured. THOP covers supported operators and can omit custom tensor math.
+
+**Figure 68. Measured train and validation objective losses**
+
+![Measured train and validation objective losses](68-updated-objective-losses.png)
+
+One-epoch box, classification and distribution focal losses under the unchanged standard YOLOv8 objective.
+
+**Figure 69. Updated CPU timing and throughput**
+
+![Updated CPU timing and throughput](69-updated-cpu-inference.png)
+
+Batch-one timing includes image decoding, prediction and post-processing. This small run provides no accelerator benchmark.
+
+**Figure 70. Per-class AP and test support**
+
+![Per-class AP and test support](70-updated-per-class-ap.png)
+
+Absent classes have undefined AP. The values for D00 and D20 are measured on four and three labeled boxes respectively.
+
+**Figure 71. Held-out evaluation runtime breakdown**
+
+![Held-out evaluation runtime breakdown](71-updated-profile-breakdown.png)
+
+Ultralytics measured each stage on the 11-image test list. The separate batch-one benchmark includes file decoding.
 
 [Source manifest and SHA-256 hashes](manifest.json)

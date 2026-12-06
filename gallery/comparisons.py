@@ -12,7 +12,9 @@ def measured(keys, reports):
 
 
 def heatmap(ax, values, row_labels, col_labels, *, accuracy=False):
-    maximum = max(.01, float(np.max(values))) if accuracy else None
+    values = np.asarray(values, dtype=float)
+    observed = values[np.isfinite(values)]
+    maximum = max(.01, float(observed.max())) if observed.size else .01
     ax.imshow(values, cmap="Blues", vmin=0, vmax=maximum, aspect="auto")
     ax.set(yticks=np.arange(len(row_labels)), yticklabels=row_labels,
            xticks=np.arange(len(col_labels)), xticklabels=col_labels)
@@ -20,8 +22,9 @@ def heatmap(ax, values, row_labels, col_labels, *, accuracy=False):
     ax.grid(False)
     for i, row in enumerate(values):
         for j, value in enumerate(row):
-            ax.text(j, i, f"{value:.4f}" if accuracy else f"{value:g}", ha="center", va="center",
-                    color="white" if value and value > (maximum or np.max(values)) * .6 else "#183646")
+            label = (f"{value:.4f}" if accuracy else f"{value:g}") if np.isfinite(value) else "N/A"
+            ax.text(j, i, label, ha="center", va="center",
+                    color="white" if value > maximum * .6 else "#183646")
 
 
 def figures(archive, reports, runs):

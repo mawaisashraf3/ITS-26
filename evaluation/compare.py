@@ -24,6 +24,8 @@ def load_reports(folder):
         if not isinstance(report, dict):
             continue
         if set(COLUMNS + ["map50_95", "map50"]).issubset(report):
+            if "ap_small" not in report and isinstance(report.get("small_object_ap"), dict):
+                report["ap_small"] = report["small_object_ap"].get("ap50_95")
             rows.append({**report, "report": str(path.relative_to(folder))})
     return pd.DataFrame(rows)
 
@@ -41,13 +43,13 @@ def main():
         args.output / "runs.csv", index=False)
     protocols = ["split", "split_protocol", "audit_sha256", "imgsz", "batch", "device"]
     protocols += [key for key in ("epochs", "training_imgsz", "training_batch",
-                                   "training_settings_sha256") if key in table.columns]
+                                   "training_settings_sha256", "loss_variant", "precision_mode", "initialization_sha256") if key in table.columns]
     groups = ["training_dataset", "evaluation_dataset", "variant", *protocols]
     if "transfer_excluded_source" in table.columns:
         groups.append("transfer_excluded_source")
     if "weights_sha256" in table.columns:
         table = table.drop_duplicates(subset=["weights_sha256", *groups])
-    metrics = ["map50_95", "map50", "precision", "recall", "f1_macro", "end_to_end_fps"]
+    metrics = ["map50_95", "map50", "precision", "recall", "f1_macro", "ap_small", "gflops", "end_to_end_fps"]
     metrics = [metric for metric in metrics if metric in table.columns]
     grouped = table.groupby(groups, dropna=False, sort=True)[metrics].agg(["count", "mean", "std"])
     grouped.columns = ["_".join(field) for field in grouped.columns]
